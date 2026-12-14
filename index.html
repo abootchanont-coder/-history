@@ -1,0 +1,2530 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>แบบทดสอบออนไลน์ วิชาประวัติศาสตร์ ป.2 — แนวข้อสอบรวม 5 ชุด (100 ข้อ)</title>
+    <!-- โหลด Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- โหลดฟอนต์ภาษาไทย Kanit และ Sarabun จาก Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;500;600;700&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        heading: ['Kanit', 'sans-serif'],
+                        body: ['Sarabun', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Sarabun', sans-serif;
+            background: linear-gradient(135deg, #e0f2fe 0%, #fef9c3 48%, #dcfce7 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, button, .font-heading {
+            font-family: 'Kanit', sans-serif;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-6px); }
+        }
+        .animate-float {
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0.95); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .animate-pop {
+            animation: popIn 0.28s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+
+        #confetti-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 60;
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased selection:bg-amber-200 selection:text-slate-900">
+
+    <!-- แคนวาสสำหรับพลุกระดาษฉลอง -->
+    <canvas id="confetti-canvas"></canvas>
+
+    <!-- คอนเทนเนอร์หลัก -->
+    <div class="max-w-4xl mx-auto px-4 py-5 sm:py-8">
+
+        <!-- ========================================================= -->
+        <!-- 1. หน้าแรก (DASHBOARD)                                    -->
+        <!-- ========================================================= -->
+        <section id="view-dashboard" class="space-y-6 animate-pop">
+
+            <!-- แบนเนอร์หัวข้อ -->
+            <header class="bg-white/95 backdrop-blur-md rounded-3xl p-6 sm:p-8 shadow-lg border-4 border-sky-200 text-center">
+                <div class="inline-flex items-center gap-2 bg-amber-100 text-amber-800 px-4 py-1.5 rounded-full text-sm font-heading font-medium mb-3 shadow-sm">
+                    <span>📚</span> ตัวชี้วัด ส 4.3 ป.2/1 • แนวข้อสอบรวมเนื้อหาทั้งหมด
+                </div>
+                <h1 class="text-2xl sm:text-3xl md:text-4xl font-bold text-sky-700 leading-snug mb-2">
+                    แบบทดสอบออนไลน์ วิชาประวัติศาสตร์ ป.2
+                </h1>
+                <p class="text-base sm:text-lg text-slate-600 font-heading font-medium">
+                    หน่วยการเรียนรู้ที่ 3 เรื่อง บุคคลสำคัญของชาติและท้องถิ่น (5 ชุด / 100 ข้อ)
+                </p>
+
+                <!-- สรุปสถิติรวมทั้ง 100 ข้อ -->
+                <div class="mt-5 max-w-xl mx-auto bg-sky-50/90 border-2 border-sky-100 rounded-2xl p-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2 text-sm font-heading font-medium text-slate-700 mb-2">
+                        <span>🏆 คะแนนสะสมสูงสุดรวมทั้ง 5 ชุด</span>
+                        <span class="text-sky-700 font-bold text-base">
+                            <span id="total-best-score">0</span> / 100 คะแนน (<span id="total-stars-count">0</span> / 15 ⭐)
+                        </span>
+                    </div>
+                    <div class="w-full bg-white rounded-full h-3.5 overflow-hidden p-0.5 border border-sky-200">
+                        <div id="total-progress-bar" class="bg-gradient-to-r from-sky-400 via-emerald-400 to-amber-400 h-2.5 rounded-full transition-all duration-500" style="width: 0%;"></div>
+                    </div>
+                </div>
+
+                <!-- ปุ่มสรุปเนื้อหาทบทวนก่อนสอบ -->
+                <div class="mt-5 flex flex-wrap justify-center gap-3">
+                    <button onclick="openSummaryModal()" class="inline-flex items-center gap-2 bg-gradient-to-r from-amber-400 to-orange-400 hover:from-amber-500 hover:to-orange-500 text-white font-semibold px-6 py-3 rounded-2xl shadow-md hover:shadow-lg transform hover:-translate-y-0.5 transition-all text-base sm:text-lg">
+                        <span>📖</span> สรุปเนื้อหาก่อนสอบ (Study Sheet)
+                    </button>
+                </div>
+            </header>
+
+            <!-- แผงตั้งค่าโหมดและตัวเลือก -->
+            <div class="bg-white/95 backdrop-blur-md rounded-3xl p-5 sm:p-6 shadow-md border-2 border-emerald-100">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+
+                    <!-- เลือกโหมดการทำข้อสอบ -->
+                    <div>
+                        <h2 class="text-sm font-bold text-slate-500 uppercase tracking-wider mb-3 flex items-center gap-1.5">
+                            <span>🎮</span> เลือกโหมดการทำข้อสอบ
+                        </h2>
+                        <div class="grid grid-cols-2 gap-3">
+                            <button id="btn-mode-practice" onclick="setMode('practice')" class="p-3.5 rounded-2xl border-2 text-left transition-all flex flex-col gap-1">
+                                <span class="font-bold text-base flex items-center gap-1.5">🌱 โหมดฝึกทำ</span>
+                                <span class="text-xs opacity-80 leading-tight">เฉลยทันทีพร้อมคำอธิบายทีละข้อ</span>
+                            </button>
+                            <button id="btn-mode-exam" onclick="setMode('exam')" class="p-3.5 rounded-2xl border-2 text-left transition-all flex flex-col gap-1">
+                                <span class="font-bold text-base flex items-center gap-1.5">📝 จำลองสอบจริง</span>
+                                <span class="text-xs opacity-80 leading-tight">ข้ามไป-กลับได้ ตรวจเมื่อจบ 20 ข้อ</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- สวิตช์ตั้งค่าเพิ่มเติม -->
+                    <div class="space-y-3 md:border-l-2 md:border-slate-100 md:pl-6">
+                        <h2 class="text-sm font-bold text-slate-500 uppercase tracking-wider mb-2 flex items-center gap-1.5">
+                            <span>⚙️</span> ตั้งค่าเสริม
+                        </h2>
+
+                        <!-- สลับลำดับตัวเลือก -->
+                        <label class="flex items-center justify-between cursor-pointer bg-slate-50 hover:bg-slate-100 p-3 rounded-2xl transition">
+                            <span class="font-heading text-sm sm:text-base font-medium text-slate-700 flex items-center gap-2">
+                                <span>🔀</span> สลับลำดับตัวเลือก ก-ง
+                            </span>
+                            <div class="relative inline-block w-12 h-6 align-middle select-none">
+                                <input type="checkbox" id="toggle-shuffle" onchange="toggleSetting('shuffle')" class="sr-only peer">
+                                <div class="w-12 h-6 bg-slate-300 rounded-full peer peer-checked:after:translate-x-6 after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-emerald-500"></div>
+                            </div>
+                        </label>
+
+                        <!-- เปิด/ปิดเสียงเอฟเฟกต์ -->
+                        <label class="flex items-center justify-between cursor-pointer bg-slate-50 hover:bg-slate-100 p-3 rounded-2xl transition">
+                            <span class="font-heading text-sm sm:text-base font-medium text-slate-700 flex items-center gap-2">
+                                <span>🔊</span> เสียงเอฟเฟกต์
+                            </span>
+                            <div class="relative inline-block w-12 h-6 align-middle select-none">
+                                <input type="checkbox" id="toggle-sound" onchange="toggleSetting('sound')" class="sr-only peer" checked>
+                                <div class="w-12 h-6 bg-slate-300 rounded-full peer peer-checked:after:translate-x-6 after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-emerald-500"></div>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- รายการชุดข้อสอบ 5 ชุด -->
+            <div>
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-4 px-1">
+                    <h2 class="text-xl font-bold text-slate-700 flex items-center gap-2">
+                        <span>🌟</span> เลือกชุดข้อสอบ (ชุดละ 20 ข้อ คละทุกเรื่อง)
+                    </h2>
+                    <button onclick="openResetModal()" class="text-sm text-rose-500 hover:text-rose-700 hover:bg-rose-50 px-3 py-1.5 rounded-xl font-medium transition flex items-center gap-1">
+                        <span>🗑️</span> รีเซ็ตสถิติทั้งหมด
+                    </button>
+                </div>
+
+                <div id="quiz-sets-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <!-- การ์ดชุดข้อสอบจะถูกสร้างด้วย JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- 2. หน้าทำข้อสอบ (QUIZ VIEW)                               -->
+        <!-- ========================================================= -->
+        <section id="view-quiz" class="hidden space-y-5 animate-pop">
+
+            <!-- แถบด้านบนของหน้าทำข้อสอบ -->
+            <div class="bg-white/95 rounded-3xl p-4 sm:p-5 shadow-md border-2 border-sky-100">
+                <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+                    <button onclick="exitQuiz()" class="inline-flex items-center gap-1.5 text-slate-600 hover:text-sky-600 bg-slate-100 hover:bg-sky-50 px-3.5 py-2 rounded-xl text-sm font-semibold transition">
+                        <span>🏠</span> หน้าหลัก
+                    </button>
+
+                    <div class="text-center flex-1 min-w-[180px]">
+                        <div id="quiz-set-title" class="font-heading font-bold text-sky-700 text-sm sm:text-base truncate">
+                            ชุดที่ 1
+                        </div>
+                        <div id="quiz-mode-badge" class="text-xs text-slate-500 font-medium">
+                            โหมดฝึกทำ
+                        </div>
+                    </div>
+
+                    <div id="quiz-score-pill" class="bg-emerald-100 text-emerald-800 px-3.5 py-1.5 rounded-xl text-sm font-heading font-bold">
+                        คะแนน: <span id="current-score">0</span>
+                    </div>
+                </div>
+
+                <!-- แถบความคืบหน้า (Progress Bar) -->
+                <div class="flex items-center gap-3">
+                    <span id="question-counter" class="text-sm font-heading font-bold text-sky-600 whitespace-nowrap">
+                        ข้อที่ 1 / 20
+                    </span>
+                    <div class="w-full bg-slate-100 rounded-full h-3.5 overflow-hidden p-0.5">
+                        <div id="progress-bar" class="bg-gradient-to-r from-sky-400 to-emerald-500 h-2.5 rounded-full transition-all duration-300" style="width: 5%;"></div>
+                    </div>
+                </div>
+
+                <!-- ตารางนำทางข้อสอบ 1-20 (แสดงเฉพาะโหมดจำลองสอบจริง) -->
+                <div id="exam-navigator-panel" class="hidden mt-4 pt-3 border-t border-slate-100">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2 text-xs text-slate-500 font-heading">
+                        <span>📌 กดที่หมายเลขเพื่อข้ามไป-กลับได้ (ตอบแล้ว <strong id="exam-answered-count" class="text-sky-600">0</strong> / <span id="exam-total-count">20</span> ข้อ)</span>
+                        <div class="flex items-center gap-3">
+                            <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-emerald-500 inline-block"></span> ตอบแล้ว</span>
+                            <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-slate-200 inline-block"></span> ยังไม่ตอบ</span>
+                        </div>
+                    </div>
+                    <div id="exam-navigator-grid" class="grid grid-cols-10 gap-1.5 sm:gap-2">
+                        <!-- ปุ่มหมายเลขข้อจะถูกสร้างด้วย JavaScript -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- การ์ดโจทย์และตัวเลือก -->
+            <div class="bg-white rounded-3xl p-5 sm:p-8 shadow-lg border-4 border-sky-100">
+
+                <!-- แถวบน: เลขข้อ + แท็กหมวดหมู่ + ปุ่มอ่านออกเสียง -->
+                <div class="flex flex-wrap justify-between items-center gap-2 mb-4">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span id="question-number-badge" class="bg-sky-100 text-sky-700 font-heading font-bold px-3 py-1 rounded-xl text-sm">
+                            ข้อที่ 1
+                        </span>
+                        <span id="question-tag-badge" class="bg-amber-100 text-amber-800 font-heading font-medium px-3 py-1 rounded-xl text-xs sm:text-sm">
+                            หมวดหมู่
+                        </span>
+                    </div>
+
+                    <button id="btn-speak" onclick="speakCurrentQuestion()" class="inline-flex items-center gap-1.5 bg-amber-100 hover:bg-amber-200 text-amber-800 px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-heading font-semibold transition shadow-sm active:scale-95">
+                        <span id="btn-speak-icon">🔊</span> <span id="btn-speak-text">อ่านโจทย์และตัวเลือก</span>
+                    </button>
+                </div>
+
+                <!-- ข้อความโจทย์ -->
+                <h2 id="question-text" class="text-xl sm:text-2xl font-bold text-slate-800 leading-relaxed mb-6">
+                    กำลังโหลดคำถาม...
+                </h2>
+
+                <!-- ตัวเลือก 4 ปุ่มขนาดใหญ่ -->
+                <div id="options-container" class="grid grid-cols-1 gap-3.5">
+                    <!-- ปุ่มตัวเลือกจะถูกสร้างด้วย JavaScript -->
+                </div>
+
+                <!-- กล่องคำอธิบายเฉลย (แสดงในโหมดฝึกทำเมื่อตอบแล้ว) -->
+                <div id="explanation-box" class="hidden mt-6 p-4 sm:p-5 rounded-2xl border-2 animate-pop">
+                    <div id="explanation-header" class="font-heading font-bold text-lg mb-1 flex items-center gap-2"></div>
+                    <p id="explanation-text" class="text-slate-700 text-base leading-relaxed"></p>
+                </div>
+
+                <!-- แถบปุ่มควบคุมด้านล่าง (ย้อนกลับ / ข้อถัดไป / ส่งคำตอบ) -->
+                <div id="quiz-controls" class="mt-6 flex flex-wrap items-center justify-between gap-3">
+                    <button id="btn-prev-question" onclick="prevQuestion()" class="hidden inline-flex items-center gap-2 bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold px-5 py-3 rounded-2xl transition text-base">
+                        <span>⬅️</span> ข้อก่อนหน้า
+                    </button>
+
+                    <div class="flex flex-wrap items-center gap-3 ml-auto w-full sm:w-auto justify-end">
+                        <button id="btn-next-question" onclick="nextQuestion()" class="hidden w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-gradient-to-r from-sky-500 to-indigo-500 hover:from-sky-600 hover:to-indigo-600 text-white font-bold px-7 py-3.5 rounded-2xl shadow-md hover:shadow-lg transition text-base sm:text-lg">
+                            <span id="btn-next-text">ข้อถัดไป</span> <span>➡️</span>
+                        </button>
+
+                        <button id="btn-submit-exam" onclick="openSubmitExamModal()" class="hidden w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-600 hover:to-teal-600 text-white font-bold px-7 py-3.5 rounded-2xl shadow-md hover:shadow-lg transition text-base sm:text-lg">
+                            <span>✅</span> ส่งคำตอบทั้งหมด
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- 3. หน้าสรุปผลคะแนน (RESULT VIEW)                          -->
+        <!-- ========================================================= -->
+        <section id="view-result" class="hidden space-y-6 animate-pop">
+
+            <!-- การ์ดสรุปคะแนนและดาวรางวัล -->
+            <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-xl border-4 border-amber-200 text-center">
+                <div id="result-set-name" class="text-sm font-heading font-semibold text-sky-600 bg-sky-50 inline-block px-4 py-1 rounded-full mb-3">
+                    ชุดที่ 1
+                </div>
+                <h2 class="text-2xl sm:text-3xl font-bold text-slate-800 mb-2">สรุปผลคะแนนการทำแบบทดสอบ</h2>
+
+                <!-- ดาวรางวัล -->
+                <div id="result-stars" class="text-5xl sm:text-6xl my-4 tracking-widest animate-float">
+                    ⭐⭐⭐
+                </div>
+
+                <!-- ตัวเลขคะแนน -->
+                <div class="inline-flex items-baseline gap-2 bg-gradient-to-r from-amber-50 to-orange-50 border-2 border-amber-200 px-8 py-4 rounded-3xl mb-4">
+                    <span id="result-score" class="text-5xl sm:text-6xl font-heading font-extrabold text-amber-500">20</span>
+                    <span class="text-2xl font-heading font-bold text-slate-400">/ <span id="result-total">20</span></span>
+                    <span id="result-percent" class="ml-2 text-lg font-heading font-bold text-emerald-600 bg-emerald-100 px-3 py-1 rounded-xl">100%</span>
+                </div>
+
+                <!-- ข้อความให้กำลังใจ -->
+                <p id="result-message" class="text-lg sm:text-xl font-heading font-medium text-slate-700 max-w-xl mx-auto mb-6">
+                    เก่งมากเลย! หนูเข้าใจเรื่องบุคคลสำคัญเป็นอย่างดี
+                </p>
+
+                <!-- ปุ่มดำเนินการต่อ -->
+                <div class="flex flex-wrap justify-center gap-3">
+                    <button id="btn-retry-wrong" onclick="retryWrongQuestions()" class="hidden inline-flex items-center gap-2 bg-rose-500 hover:bg-rose-600 text-white font-bold px-6 py-3 rounded-2xl shadow-md transition">
+                        <span>🎯</span> ฝึกทำเฉพาะข้อที่ตอบผิด (<span id="wrong-count-label">0</span> ข้อ)
+                    </button>
+                    <button onclick="retryCurrentSet()" class="inline-flex items-center gap-2 bg-amber-400 hover:bg-amber-500 text-white font-bold px-6 py-3 rounded-2xl shadow-md transition">
+                        <span>🔄</span> ทำชุดนี้อีกครั้ง
+                    </button>
+                    <button id="btn-next-set" onclick="startNextSet()" class="inline-flex items-center gap-2 bg-emerald-500 hover:bg-emerald-600 text-white font-bold px-6 py-3 rounded-2xl shadow-md transition">
+                        <span>🚀</span> ทำชุดถัดไป
+                    </button>
+                    <button onclick="showDashboard()" class="inline-flex items-center gap-2 bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold px-6 py-3 rounded-2xl transition">
+                        <span>🏠</span> กลับหน้าหลัก
+                    </button>
+                </div>
+            </div>
+
+            <!-- กราฟแท่งสรุปคะแนนแยกตามหมวดหมู่ (สำหรับผู้ปกครองและนักเรียน) -->
+            <div class="bg-white/95 rounded-3xl p-5 sm:p-7 shadow-md border-2 border-sky-100">
+                <h3 class="text-lg sm:text-xl font-bold text-slate-800 mb-1 flex items-center gap-2">
+                    <span>📊</span> วิเคราะห์คะแนนแยกตามหมวดหมู่
+                </h3>
+                <p class="text-sm text-slate-500 mb-4">ช่วยให้เห็นว่าหนูแม่นเรื่องไหน และควรทบทวนเรื่องไหนเพิ่มเติม</p>
+                <div id="category-breakdown" class="space-y-3.5">
+                    <!-- แท่งกราฟจะถูกสร้างด้วย JavaScript -->
+                </div>
+            </div>
+
+            <!-- รายการเฉลยละเอียดครบทุกข้อ -->
+            <div class="bg-white/95 rounded-3xl p-5 sm:p-7 shadow-md border-2 border-slate-100">
+                <h3 class="text-xl font-bold text-slate-800 mb-4 flex items-center gap-2">
+                    <span>📋</span> ตรวจคำตอบและเฉลยละเอียด
+                </h3>
+                <div id="result-review-list" class="space-y-4">
+                    <!-- รายการเฉลยจะถูกสร้างด้วย JavaScript -->
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- MODAL: สรุปเนื้อหาก่อนสอบ (STUDY SHEET แบบแบ่งแท็บ)         -->
+    <!-- ========================================================= -->
+    <div id="modal-summary" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-3xl w-full max-h-[90vh] flex flex-col shadow-2xl border-4 border-amber-200 animate-pop overflow-hidden">
+            <!-- หัว Modal -->
+            <div class="bg-gradient-to-r from-amber-400 to-orange-400 p-4 sm:p-5 text-white flex items-center justify-between">
+                <h2 class="text-lg sm:text-2xl font-bold flex items-center gap-2">
+                    <span>📖</span> สรุปเนื้อหาก่อนสอบ (Study Sheet)
+                </h2>
+                <button onclick="closeSummaryModal()" class="bg-white/20 hover:bg-white/30 text-white rounded-xl w-9 h-9 flex items-center justify-center font-bold text-lg transition">
+                    ✕
+                </button>
+            </div>
+
+            <!-- แท็บเลือกหมวดหมู่ -->
+            <div class="bg-amber-50/70 px-4 pt-3 pb-2 border-b border-amber-100 flex flex-wrap gap-2">
+                <button onclick="switchStudyTab('tab-princess')" id="btn-tab-princess" class="study-tab-btn px-3.5 py-2 rounded-xl text-sm font-heading font-semibold transition">
+                    👑 สมเด็จพระเจ้าพี่นางเธอฯ
+                </button>
+                <button onclick="switchStudyTab('tab-yamo')" id="btn-tab-yamo" class="study-tab-btn px-3.5 py-2 rounded-xl text-sm font-heading font-semibold transition">
+                    ⚔️ ท้าวสุรนารี
+                </button>
+                <button onclick="switchStudyTab('tab-seub')" id="btn-tab-seub" class="study-tab-btn px-3.5 py-2 rounded-xl text-sm font-heading font-semibold transition">
+                    🌳 สืบ นาคะเสถียร
+                </button>
+                <button onclick="switchStudyTab('tab-vocab')" id="btn-tab-vocab" class="study-tab-btn px-3.5 py-2 rounded-xl text-sm font-heading font-semibold transition">
+                    📝 คำศัพท์สำคัญ & ความหมาย
+                </button>
+            </div>
+
+            <!-- เนื้อหาในแต่ละแท็บ -->
+            <div class="p-5 sm:p-6 overflow-y-auto flex-1 text-base leading-relaxed text-slate-700">
+
+                <!-- แท็บ 1: สมเด็จพระเจ้าพี่นางเธอฯ -->
+                <div id="tab-princess" class="study-tab-content space-y-3">
+                    <h3 class="font-bold text-purple-800 text-lg sm:text-xl">👑 สมเด็จพระเจ้าพี่นางเธอ เจ้าฟ้ากัลยาณิวัฒนา กรมหลวงนราธิวาสราชนครินทร์</h3>
+                    <div class="bg-purple-50 border border-purple-200 rounded-2xl p-4 space-y-2">
+                        <p><strong>พระประวัติ:</strong> ทรงเป็นพระธิดาพระองค์แรกใน <strong>สมเด็จพระมหิตลาธิเบศร อดุลยเดชวิกรม พระบรมราชชนก</strong> และ <strong>สมเด็จพระศรีนครินทราบรมราชชนนี (สมเด็จย่า)</strong> ทรงเป็น <strong>พระเชษฐภคินี (พี่สาว)</strong> ของรัชกาลที่ 8 และรัชกาลที่ 9</p>
+                        <p><strong>ด้านการแพทย์และการสาธารณสุข:</strong> ทรงสืบสานพระปณิธานของสมเด็จย่า ทรงก่อตั้งและรับเป็นองค์อุปถัมภ์ <strong>มูลนิธิโรคไตแห่งประเทศไทย, มูลนิธิเด็กโรคหัวใจ, มูลนิธิ พอ.สว.</strong> ทรงเยี่ยมราษฎรพร้อมนำหน่วยแพทย์อาสาไปรักษาผู้ป่วยในถิ่นทุรกันดาร ทำให้ประชากรมีสุขภาพที่ดีขึ้น ไม่เจ็บป่วย</p>
+                        <p><strong>ด้านการศึกษาและศิลปะ:</strong> ทรงส่งเสริมการศึกษา พัฒนาสื่อการสอน สร้างโรงเรียน ส่งเสริมความเป็นเลิศทางวิชาการ และประทานทุนการศึกษาให้เยาวชนไทยไปศึกษาต่อด้าน <strong>ดนตรีคลาสสิก</strong></p>
+                        <p><strong>ด้านการนิพนธ์ (เขียน):</strong> ทรงนิพนธ์หนังสือสารคดีท่องเที่ยวในประเทศต่าง ๆ และหนังสือเรื่อง <strong>"แม่เล่าให้ฟัง"</strong></p>
+                        <p><strong>ด้านการศาสนา:</strong> ทรงส่งเสริมและเผยแผ่ <strong>พระไตรปิฎกฉบับสากลอักษรโรมัน</strong> พระราชทานแก่ <strong>ประเทศศรีลังกา</strong> เป็นชุดแรกของโลก</p>
+                        <p><strong>สิ้นพระชนม์:</strong> วันที่ <strong>2 มกราคม พ.ศ. 2551</strong> สิริพระชนมายุ <strong>84 พรรษา</strong></p>
+                    </div>
+                </div>
+
+                <!-- แท็บ 2: ท้าวสุรนารี -->
+                <div id="tab-yamo" class="study-tab-content hidden space-y-3">
+                    <h3 class="font-bold text-rose-800 text-lg sm:text-xl">⚔️ ท้าวสุรนารี (วีรสตรีผู้กล้าหาญ)</h3>
+                    <div class="bg-rose-50 border border-rose-200 rounded-2xl p-4 space-y-2">
+                        <p><strong>ประวัติ:</strong> ชื่อเดิม <strong>โม (คุณหญิงโม)</strong> เกิดประมาณ <strong>พ.ศ. 2314</strong> สมรสกับ <strong>พระยาสุริยเดช</strong> ตำแหน่งปลัดเมืองนครราชสีมา</p>
+                        <p><strong>วีรกรรมสำคัญ:</strong> กองทัพของ <strong>เจ้าอนุวงศ์แห่งเวียงจันทน์ (ประเทศลาว)</strong> ยกกองทัพมาตีหัวเมืองภาคตะวันออกเฉียงเหนือ ยึดเมืองนครราชสีมา และกวาดต้อนชาวเมืองรวมทั้งคุณหญิงโมไปเป็นเชลยศึก</p>
+                        <p><strong>กลอุบายและชัยชนะ:</strong> ระหว่างทางคุณหญิงโมออกอุบายให้ทหารเวียงจันทน์เดินทัพช้าลงเพื่อถ่วงเวลา วางแผนทำอาวุธ และปลุกระดมพลให้เข้มแข็ง จนต่อสู้ชนะข้าศึกที่ <strong>ทุ่งสัมฤทธิ์</strong> กองทัพเจ้าอนุวงศ์แตกพ่าย ชาวเมืองรอดพ้นจากการถูกจับเป็นเชลย</p>
+                        <p><strong>เกียรติยศ:</strong> <strong>พระบาทสมเด็จพระนั่งเกล้าเจ้าอยู่หัว (รัชกาลที่ 3)</strong> ทรงพระกรุณาโปรดเกล้าฯ พระราชทานบรรดาศักดิ์/สถาปนาเป็น <strong>ท้าวสุรนารี</strong></p>
+                        <p><strong>อนุสาวรีย์:</strong> ถึงแก่กรรมประมาณ <strong>พ.ศ. 2395</strong> ชาวนครราชสีมาสร้างรูปหล่อโลหะมาประดิษฐาน (ตั้งไว้) บนแท่นสูงบริเวณ <strong>ประตูชุมพล กลางเมืองนครราชสีมา</strong> เมื่อ <strong>พ.ศ. 2477</strong></p>
+                    </div>
+                </div>
+
+                <!-- แท็บ 3: สืบ นาคะเสถียร -->
+                <div id="tab-seub" class="study-tab-content hidden space-y-3">
+                    <h3 class="font-bold text-emerald-800 text-lg sm:text-xl">🌳 สืบ นาคะเสถียร (วีรบุรุษผู้พิทักษ์ผืนป่า)</h3>
+                    <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-4 space-y-2">
+                        <p><strong>ประวัติ:</strong> เกิดวันที่ <strong>31 ธันวาคม พ.ศ. 2492</strong> ที่ อ.เมือง <strong>จ.ปราจีนบุรี</strong> บิดาชื่อ <strong>นายสลับ นาคะเสถียร</strong> มารดาชื่อ <strong>นางบุญเยี่ยม นาคะเสถียร</strong></p>
+                        <p><strong>ผลงาน:</strong> มีความรู้ด้านป่าไม้ สัตว์ป่า และการอนุรักษ์ธรรมชาติ ผลิตผลงานวิจัยเกี่ยวกับสัตว์ป่ามากมาย และค้นพบว่า <strong>ปัญหาความยากจนของชาวบ้าน</strong> ทำให้กลุ่มผู้แสวงหาผลประโยชน์จ้างชาวบ้านไปลักลอบตัดไม้และล่าสัตว์</p>
+                        <p><strong>เขื่อนเชี่ยวหลาน (เขื่อนรัชชประภา):</strong> หมายถึง <strong>"แสงสว่างแห่งราชอาณาจักร"</strong> เป็นป่าภาคใต้ใน <strong>จ.สุราษฎร์ธานี</strong></p>
+                        <p><strong>ป่าพรุโต๊ะแดง:</strong> ป่าพรุขนาดใหญ่ที่สุดในไทย อุดมสมบูรณ์มาก อยู่ใน <strong>จ.นราธิวาส</strong> (อ.ตากใบ, อ.สุไหงปาดี, อ.สุไหงโกลก) มีสัตว์ป่าหายากกว่า 200 ชนิด เช่น <strong>เสือดำ กระรอก 7 สี กระรอกบินแก้มแดง</strong></p>
+                        <p><strong>ป่าทุ่งใหญ่นเรศวร & ป่าห้วยขาแข้ง:</strong> ป่าทุ่งใหญ่นเรศวรตั้งขึ้นเพื่อเทิดพระเกียรติ <strong>สมเด็จพระนเรศวรมหาราช</strong> อยู่ที่ อ.สังขละบุรี จ.กาญจนบุรี ท่านเสนอให้ทั้งสองป่า (ครอบคลุม 3 จังหวัด: <strong>อุทัยธานี กาญจนบุรี ตาก</strong>) เป็น <strong>มรดกโลก</strong></p>
+                        <p><strong>การเสียชีวิต:</strong> วันที่ <strong>1 กันยายน พ.ศ. 2533</strong> ("สละชีวิต...แลกผืนป่า" / วันสืบ นาคะเสถียร) และมีการก่อตั้ง <strong>มูลนิธิสืบนาคะเสถียร</strong></p>
+                    </div>
+                </div>
+
+                <!-- แท็บ 4: คำศัพท์สำคัญ & ความหมาย -->
+                <div id="tab-vocab" class="study-tab-content hidden space-y-4">
+                    <div class="bg-sky-50 border border-sky-200 rounded-2xl p-4">
+                        <h3 class="font-bold text-sky-800 text-lg mb-1">🌟 ความหมายของ "บุคคลสำคัญ"</h3>
+                        <p>คือ <strong>บุคคลที่ทำคุณประโยชน์ต่อส่วนรวม ต่อท้องถิ่นหรือประเทศชาติ</strong> ควรค่าแก่การยกย่อง ชื่นชม และนำมาเป็นแบบอย่างที่ดีในการดำเนินชีวิต (ตัวชี้วัด ส 4.3 ป.2/1)</p>
+                    </div>
+
+                    <div class="overflow-x-auto">
+                        <table class="w-full border-collapse rounded-2xl overflow-hidden text-sm sm:text-base">
+                            <thead>
+                                <tr class="bg-amber-100 text-amber-900 font-heading">
+                                    <th class="p-3 text-left border border-amber-200">คำศัพท์ / คำราชาศัพท์</th>
+                                    <th class="p-3 text-left border border-amber-200">ความหมาย</th>
+                                </tr>
+                            </thead>
+                            <tbody class="bg-white">
+                                <tr><td class="p-2.5 border border-slate-200 font-bold text-slate-800">พระเชษฐภคินี</td><td class="p-2.5 border border-slate-200">พี่สาว</td></tr>
+                                <tr class="bg-slate-50"><td class="p-2.5 border border-slate-200 font-bold text-slate-800">พระปณิธาน</td><td class="p-2.5 border border-slate-200">การตั้งความปรารถนา</td></tr>
+                                <tr><td class="p-2.5 border border-slate-200 font-bold text-slate-800">พระกรณียกิจ</td><td class="p-2.5 border border-slate-200">หน้าที่อันพึงทำ</td></tr>
+                                <tr class="bg-slate-50"><td class="p-2.5 border border-slate-200 font-bold text-slate-800">อุปถัมภ์</td><td class="p-2.5 border border-slate-200">การค้ำจุน</td></tr>
+                                <tr><td class="p-2.5 border border-slate-200 font-bold text-slate-800">นิพนธ์</td><td class="p-2.5 border border-slate-200">เขียน</td></tr>
+                                <tr class="bg-slate-50"><td class="p-2.5 border border-slate-200 font-bold text-slate-800">สิ้นพระชนม์</td><td class="p-2.5 border border-slate-200">เสียชีวิตหรือตาย</td></tr>
+                                <tr><td class="p-2.5 border border-slate-200 font-bold text-slate-800">ประดิษฐาน</td><td class="p-2.5 border border-slate-200">ตั้งไว้</td></tr>
+                                <tr class="bg-slate-50"><td class="p-2.5 border border-slate-200 font-bold text-slate-800">รัชชประภา</td><td class="p-2.5 border border-slate-200">แสงสว่างแห่งราชอาณาจักร</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- ท้าย Modal -->
+            <div class="p-4 bg-slate-50 border-t border-slate-200 text-center">
+                <button onclick="closeSummaryModal()" class="bg-sky-500 hover:bg-sky-600 text-white font-bold px-8 py-2.5 rounded-2xl shadow transition">
+                    เข้าใจแล้ว ไปทำข้อสอบกันเลย! 🚀
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- MODAL: ยืนยันการส่งคำตอบ (โหมดจำลองสอบจริง)                -->
+    <!-- ========================================================= -->
+    <div id="modal-submit-exam" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-sm w-full p-6 text-center shadow-2xl border-4 border-emerald-200 animate-pop">
+            <div class="text-5xl mb-3">📝</div>
+            <h3 class="text-xl font-bold text-slate-800 mb-2">ยืนยันการส่งคำตอบ?</h3>
+            <p id="submit-exam-msg" class="text-slate-600 text-sm mb-6">
+                หนูตอบครบทุกข้อแล้ว ต้องการส่งคำตอบเพื่อตรวจคะแนนเลยหรือไม่?
+            </p>
+            <div class="flex gap-3 justify-center">
+                <button onclick="closeSubmitExamModal()" class="flex-1 bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold py-2.5 rounded-2xl transition">
+                    กลับไปตรวจทาน
+                </button>
+                <button onclick="confirmSubmitExam()" class="flex-1 bg-emerald-500 hover:bg-emerald-600 text-white font-bold py-2.5 rounded-2xl shadow transition">
+                    ส่งคำตอบเลย ✅
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- MODAL: ยืนยันการรีเซ็ตสถิติ                               -->
+    <!-- ========================================================= -->
+    <div id="modal-reset" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-sm w-full p-6 text-center shadow-2xl border-4 border-rose-200 animate-pop">
+            <div class="text-5xl mb-3">🗑️</div>
+            <h3 class="text-xl font-bold text-slate-800 mb-2">ล้างสถิติคะแนนทั้งหมด?</h3>
+            <p class="text-slate-600 text-sm mb-6">
+                คะแนนสูงสุดและดาวรางวัลของทั้ง 5 ชุดจะถูกรีเซ็ตกลับเป็น 0 ต้องการทำต่อหรือไม่?
+            </p>
+            <div class="flex gap-3 justify-center">
+                <button onclick="closeResetModal()" class="flex-1 bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold py-2.5 rounded-2xl transition">
+                    ยกเลิก
+                </button>
+                <button onclick="confirmResetStats()" class="flex-1 bg-rose-500 hover:bg-rose-600 text-white font-bold py-2.5 rounded-2xl shadow transition">
+                    ยืนยันการล้าง
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- JAVASCRIPT LOGIC & คลังข้อสอบ 100 ข้อ (5 ชุด x 20 ข้อ)    -->
+    <!-- ========================================================= -->
+    <script>
+        // =========================================================
+        // 1. คลังข้อสอบรวมเนื้อหาทั้งหมด 5 ชุด ชุดละ 20 ข้อ (รวม 100 ข้อ)
+        // =========================================================
+        const QUIZ_SETS = [
+            // ---------------------------------------------------------
+            // ชุดที่ 1: แนวข้อสอบรวมชุดที่ 1 (พื้นฐานครบทุกเรื่อง)
+            // ---------------------------------------------------------
+            {
+                id: 1,
+                title: "ชุดที่ 1: แนวข้อสอบรวมชุดที่ 1",
+                subtitle: "พื้นฐานครบทุกเรื่อง (คละ 4 หมวด + แนวข้อสอบหน้า 178)",
+                icon: "🌟",
+                color: "from-sky-500 to-blue-500",
+                borderColor: "border-sky-200",
+                bgLight: "bg-sky-50",
+                questions: [
+                    {
+                        tag: "บุคคลสำคัญ",
+                        q: 'ข้อใดให้ความหมายของ "บุคคลสำคัญ" ได้ถูกต้องที่สุด?',
+                        options: [
+                            "บุคคลที่มีฐานะร่ำรวยที่สุดในหมู่บ้าน",
+                            "บุคคลที่ทำคุณประโยชน์ต่อส่วนรวม ต่อท้องถิ่น หรือประเทศชาติ",
+                            "บุคคลที่เดินทางไปท่องเที่ยวต่างประเทศบ่อย ๆ",
+                            "บุคคลที่อาศัยอยู่ในเมืองหลวงเท่านั้น"
+                        ],
+                        correct: 1,
+                        explanation: "บุคคลสำคัญ คือ ผู้ที่ทำคุณประโยชน์ให้แก่ส่วนรวม ท้องถิ่น หรือประเทศชาติ ควรค่าแก่การยกย่องและนำมาเป็นแบบอย่างที่ดี"
+                    },
+                    {
+                        tag: "สมเด็จพระเจ้าพี่นางเธอฯ",
+                        q: "สมเด็จพระเจ้าพี่นางเธอ เจ้าฟ้ากัลยาณิวัฒนา กรมหลวงนราธิวาสราชนครินทร์ ทรงเป็นพี่สาวของพระมหากษัตริย์พระองค์ใด?",
+                        options: [
+                            "รัชกาลที่ 3 และรัชกาลที่ 4",
+                            "รัชกาลที่ 5 และรัชกาลที่ 6",
+                            "รัชกาลที่ 8 และรัชกาลที่ 9",
+                            "รัชกาลที่ 7 และรัชกาลที่ 8"
+                        ],
+                        correct: 2,
+                        explanation: "พระองค์ทรงเป็นพระเชษฐภคินี (พี่สาว) ของพระบาทสมเด็จพระเจ้าอยู่หัว รัชกาลที่ 8 และรัชกาลที่ 9"
+                    },
+                    {
+                        tag: "ท้าวสุรนารี",
+                        q: "ท้าวสุรนารีมีชื่อเดิมว่าอย่างไร?",
+                        options: ["คุณหญิงโม", "คุณหญิงบุญเยี่ยม", "คุณหญิงนารี", "คุณหญิงสัมฤทธิ์"],
+                        correct: 0,
+                        explanation: "ท้าวสุรนารีมีชื่อเดิมว่า โม หรือ คุณหญิงโม"
+                    },
+                    {
+                        tag: "สืบ นาคะเสถียร",
+                        q: "สืบ นาคะเสถียร ได้รับการยกย่องว่าเป็นวีรบุรุษในด้านใด?",
+                        options: [
+                            "วีรบุรุษผู้พิทักษ์ผืนป่าและสัตว์ป่า",
+                            "วีรบุรุษผู้สร้างเขื่อนผลิตไฟฟ้า",
+                            "วีรบุรุษผู้เผยแผ่พระไตรปิฎก",
+                            "วีรบุรุษผู้นำทัพรบที่ทุ่งสัมฤทธิ์"
+                        ],
+                        correct: 0,
+                        explanation: "สืบ นาคะเสถียร ได้รับการยกย่องว่าเป็นวีรบุรุษผู้พิทักษ์ผืนป่า ท่านทุ่มเทแรงกายแรงใจในการอนุรักษ์ป่าไม้และสัตว์ป่า"
+                    },
+                    {
+                        tag: "สมเด็จพระเจ้าพี่นางเธอฯ",
+                        q: "พระกรณียกิจด้านการแพทย์ของสมเด็จพระเจ้าพี่นางเธอ เจ้าฟ้ากัลยาณิวัฒนาฯ ก่อให้เกิดประโยชน์ด้านใด?",
+                        options: [
+                            "ประชากรมีที่อยู่อาศัยเพิ่มขึ้น",
+                            "ประชากรมีสุขภาพที่ดีขึ้น ไม่เจ็บป่วย",
+                            "จำนวนประชากรเพิ่มมากขึ้น",
+                            "ป่าไม้ในประเทศมีความอุดมสมบูรณ์"
+                        ],
+                        correct: 1,
+                        explanation: "การทรงนำหน่วยแพทย์อาสาและอุปถัมภ์มูลนิธิด้านการแพทย์ช่วยให้ประชาชนมีสุขภาพที่ดีขึ้น ไม่เจ็บป่วย"
+                    },
+                    {
+                        tag: "ท้าวสุรนารี",
+                        q: "ข้อใดเป็นวีรกรรมที่สำคัญของท้าวสุรนารี?",
+                        options: [
+                            "นำทัพไปรบขยายดินแดนต่างประเทศ",
+                            "รักษาผู้ป่วยจากการสู้รบ",
+                            "ต่อสู้กับข้าศึกเพื่อให้รอดพ้นจากการถูกจับเป็นเชลย",
+                            "สร้างโรงเรียนให้ชาวเมืองนครราชสีมา"
+                        ],
+                        correct: 2,
+                        explanation: "ท้าวสุรนารีออกอุบายและนำชาวนครราชสีมาต่อสู้กับกองทัพเวียงจันทน์จนรอดพ้นจากการถูกจับเป็นเชลยศึก"
+                    },
+                    {
+                        tag: "ท้าวสุรนารี",
+                        q: "ท้าวสุรนารีเป็นแบบอย่างที่ดีเด่นชัดที่สุดในด้านใด?",
+                        options: ["ด้านความกล้าหาญ", "ด้านการทำวิจัย", "ด้านดนตรีคลาสสิก", "ด้านการเขียนสารคดี"],
+                        correct: 0,
+                        explanation: "ท้าวสุรนารีเป็นวีรสตรีผู้กล้าหาญ เป็นแบบอย่างที่ดีด้านความกล้าหาญ เสียสละ และรักบ้านเกิด"
+                    },
+                    {
+                        tag: "สืบ นาคะเสถียร",
+                        q: "การปฏิบัติของสืบ นาคะเสถียร ส่งผลต่อทรัพยากรธรรมชาติอย่างไร?",
+                        options: [
+                            "ป่าไม้อุดมสมบูรณ์และสัตว์ป่ามีที่อยู่อาศัย",
+                            "สัตว์ป่าสูญพันธุ์มากขึ้น",
+                            "ป่าไม้ถูกทำลายลงอย่างรวดเร็ว",
+                            "เกิดน้ำท่วมในภาคใต้"
+                        ],
+                        correct: 0,
+                        explanation: "การทุ่มเทอนุรักษ์ของสืบ นาคะเสถียร ทำให้มีการส่งเสริมการอนุรักษ์ธรรมชาติ ส่งผลให้ป่าไม้อุดมสมบูรณ์และสัตว์ป่ามีที่อยู่อาศัย"
+                    },
+                    {
+                        tag: "สืบ นาคะเสถียร",
+                        q: "นักเรียนจะนำแบบอย่างที่ดีของสืบ นาคะเสถียร ไปปฏิบัติได้อย่างไร?",
+                        options: [
+                            "มีความเสียสละ ทำเพื่อประโยชน์ส่วนรวม",
+                            "ตัดต้นไม้ในโรงเรียนมาทำของเล่น",
+                            "ทิ้งขยะลงในป่าและแม่น้ำ",
+                            "จับสัตว์ป่าหายากมาเลี้ยงที่บ้าน"
+                        ],
+                        correct: 0,
+                        explanation: "แบบอย่างที่ดีของสืบ นาคะเสถียร คือ ความเสียสละ ทำเพื่อประโยชน์ส่วนรวม มีความอดทน และรักธรรมชาติ"
+                    },
+                    {
+                        tag: "สมเด็จพระเจ้าพี่นางเธอฯ",
+                        q: "สมเด็จพระเจ้าพี่นางเธอฯ ทรงเป็นพระธิดาพระองค์แรกในสมเด็จพระบรมราชชนกและผู้ใด?",
+                        options: [
+                            "สมเด็จพระศรีนครินทราบรมราชชนนี (สมเด็จย่า)",
+                            "ท้าวสุรนารี",
+                            "นางบุญเยี่ยม นาคะเสถียร",
+                            "คุณหญิงโม"
+                        ],
+                        correct: 0,
+                        explanation: "พระองค์ทรงเป็นพระธิดาพระองค์แรกในสมเด็จพระมหิตลาธิเบศร อดุลยเดชวิกรม พระบรมราชชนก และสมเด็จพระศรีนครินทราบรมราชชนนี (สมเด็จย่า)"
+                    },
+                    {
+                        tag: "ท้าวสุรนารี",
+                        q: "ท้าวสุรนารีเป็นภริยาของพระยาสุริยเดช ซึ่งดำรงตำแหน่งปลัดเมืองใด?",
+                        options: ["เมืองปราจีนบุรี", "เมืองนครราชสีมา", "เมืองกาญจนบุรี", "เมืองสุราษฎร์ธานี"],
+                        correct: 1,
+                        explanation: "คุณหญิงโมสมรสกับพระยาสุริยเดช ตำแหน่งปลัดเมืองนครราชสีมา"
+                    },
+                    {
+                        tag: "สืบ นาคะเสถียร",
+                        q: "สืบ นาคะเสถียร เกิดที่จังหวัดใด?",
+                        options: ["จังหวัดนครราชสีมา", "จังหวัดปราจีนบุรี", "จังหวัดนราธิวาส", "จังหวัดตาก"],
+                        correct: 1,
+                        explanation: "สืบ นาคะเสถียร เกิดเมื่อวันที่ 31 ธันวาคม พ.ศ. 2492 ที่อำเภอเมือง จังหวัดปราจีนบุรี"
+                    },
+                    {
+                        tag: "สมเด็จพระเจ้าพี่นางเธอฯ",
+                        q: "ข้อใดคือมูลนิธิที่สมเด็จพระเจ้าพี่นางเธอฯ ทรงรับเป็นองค์อุปถัมภ์เพื่อช่วยเหลือผู้ป่วย?",
+                        options: [
+                            "มูลนิธิสืบนาคะเสถียร",
+                            "มูลนิธิโรคไตแห่งประเทศไทย และมูลนิธิเด็กโรคหัวใจ",
+                            "มูลนิธิทุ่งสัมฤทธิ์",
+                            "มูลนิธิป่าพรุโต๊ะแดง"
+                        ],
+                        correct: 1,
+                        explanation: "พระองค์ทรงอุปถัมภ์มูลนิธิด้านการแพทย์ เช่น มูลนิธิโรคไตแห่งประเทศไทย มูลนิธิเด็กโรคหัวใจ และมูลนิธิ พอ.สว."
+                    },
+                    {
+                        tag: "ท้าวสุรนารี",
+                        q: "กองทัพจากเมืองใดที่ยกทัพเข้ามายึดเมืองนครราชสีมาและกวาดต้อนชาวเมืองไปเป็นเชลย?",
+                        options: [
+                            "เมืองเวียงจันทน์ (ประเทศลาว)",
+                            "ประเทศศรีลังกา",
+                            "เมืองเชียงใหม่",
+                            "เมืองสุราษฎร์ธานี"
+                        ],
+                        correct: 0,
+                        explanation: "กองทัพของเจ้าอนุวงศ์แห่งเวียงจันทน์ (ประเทศลาว) ยกกองทัพเข้ามายึดเมืองนครราชสีมาและกวาดต้อนชาวเมืองไปเป็นเชลย"
+                    },
+                    {
+                        tag: "สืบ นาคะเสถียร",
+                        q: "วันที่ 1 กันยายน ของทุกปี มีความสำคัญเกี่ยวข้องกับบุคคลใด?",
+                        options: [
+                            "สมเด็จพระเจ้าพี่นางเธอฯ",
+                            "ท้าวสุรนารี",
+                            "สืบ นาคะเสถียร (วันสืบ นาคะเสถียร)",
+                            "พระยาสุริยเดช"
+                        ],
+                        correct: 2,
+                        explanation: "สืบ นาคะเสถียร เสียชีวิตเมื่อวันที่ 1 กันยายน พ.ศ. 2533 จึงถือเป็นวันสืบ นาคะเสถียร"
+                    },
+                    {
+                        tag: "บุคคลสำคัญ",
+                        q: "เหตุใดเราจึงควรยกย่องเชิดชูเกียรติบุคคลสำคัญของชาติและท้องถิ่น?",
+                        options: [
+                            "เพราะท่านทำคุณประโยชน์ให้แก่ประเทศชาติและส่วนรวม",
+                            "เพราะท่านมีรูปปั้นขนาดใหญ่",
+                            "เพราะท่านมีทรัพย์สมบัติมาก",
+                            "เพราะท่านเป็นคนดังในโทรทัศน์"
+                        ],
+                        correct: 0,
+                        explanation: "บุคคลสำคัญทำคุณประโยชน์ต่อส่วนรวม ท้องถิ่น และประเทศชาติ จึงควรค่าแก่การยกย่องและนำมาเป็นแบบอย่างที่ดี"
+                    },
+                    {
+                        tag: "สมเด็จพระเจ้าพี่นางเธอฯ",
+                        q: "สมเด็จพระเจ้าพี่นางเธอฯ ทรงประทานทุนการศึกษาให้เยาวชนไทยไปศึกษาต่อด้านใด?",
+                        options: ["ด้านดนตรีคลาสสิก", "ด้านการทำประมง", "ด้านการเดินทัพ", "ด้านการสร้างเขื่อน"],
+                        correct: 0,
+                        explanation: "พระองค์ทรงประทานทุนการศึกษาให้เยาวชนไทยไปศึกษาต่อทางด้านดนตรีคลาสสิกเพื่อให้คนไทยเป็นที่ยอมรับในระดับนานาชาติ"
+                    },
+                    {
+                        tag: "ท้าวสุรนารี",
+                        q: "คุณหญิงโมและชาวเมืองนครราชสีมาต่อสู้จนได้รับชัยชนะเหนือข้าศึกที่ใด?",
+                        options: ["ทุ่งใหญ่นเรศวร", "ทุ่งสัมฤทธิ์", "ป่าห้วยขาแข้ง", "ป่าพรุโต๊ะแดง"],
+                        correct: 1,
+                        explanation: "คุณหญิงโมและชาวเมืองนครราชสีมาต่อสู้กับกองทัพเจ้าอนุวงศ์จนได้รับชัยชนะที่ทุ่งสัมฤทธิ์"
+                    },
+                    {
+                        tag: "สืบ นาคะเสถียร",
+                        q: "หลังจากสืบ นาคะเสถียร เสียชีวิต ได้มีการก่อตั้งองค์กรใดขึ้นเพื่อสืบทอดเจตนารมณ์?",
+                        options: [
+                            "มูลนิธิสืบนาคะเสถียร",
+                            "มูลนิธิ พอ.สว.",
+                            "มูลนิธิเด็กโรคหัวใจ",
+                            "มูลนิธิโรคไตแห่งประเทศไทย"
+                        ],
+                        correct: 0,
+                        explanation: "มีการก่อตั้งมูลนิธิสืบนาคะเสถียรขึ้นเพื่อสืบทอดเจตนารมณ์ในการอนุรักษ์ป่าไม้และสัตว์ป่า"
+                    },
+                    {
+                        tag: "บุคคลสำคัญ",
+                        q: "บุคคลสำคัญทั้ง 3 ท่านในหน่วยการเรียนรู้นี้ ได้แก่ใครบ้าง?",
+                        options: [
+                            "สมเด็จพระเจ้าพี่นางเธอฯ, ท้าวสุรนารี และสืบ นาคะเสถียร",
+                            "เจ้าอนุวงศ์, พระยาสุริยเดช และนายสลับ",
+                            "รัชกาลที่ 3, รัชกาลที่ 8 และรัชกาลที่ 9",
+                            "สมเด็จย่า, คุณหญิงโม และนางบุญเยี่ยม"
+                        ],
+                        correct: 0,
+                        explanation: "บุคคลสำคัญของชาติและท้องถิ่นทั้ง 3 ท่านในบทเรียน ป.2 ได้แก่ สมเด็จพระเจ้าพี่นางเธอฯ, ท้าวสุรนารี และสืบ นาคะเสถียร"
+                    }
+                ]
+            },
+
+            // ---------------------------------------------------------
+            // ชุดที่ 2: แนวข้อสอบรวมชุดที่ 2 (เจาะลึกประวัติและผลงาน)
+            // ---------------------------------------------------------
+            {
+                id: 2,
+                title: "ชุดที่ 2: แนวข้อสอบรวมชุดที่ 2",
+                subtitle: "เจาะลึกประวัติ พระราชกรณียกิจ วีรกรรม และผืนป่าสำคัญ",
+                icon: "👑",
+                color: "from-purple-500 to-indigo-500",
+                borderColor: "border-purple-200",
+                bgLight: "bg-purple-50",
+                questions: [
+                    {
+                        tag: "สมเด็จพระเจ้าพี่นางเธอฯ",
+                        q: "ข้อใดคือพระกรณียกิจด้านการศึกษาของสมเด็จพระเจ้าพี่นางเธอฯ?",
+                        options: [
+                            "ทรงพัฒนาสื่อการสอน สร้างโรงเรียน และส่งเสริมความเป็นเลิศทางวิชาการ",
+                            "ทรงวางแผนทำอาวุธเพื่อต่อสู้กับข้าศึก",
+                            "ทรงเสนอชื่อป่าห้วยขาแข้งเป็นมรดกโลก",
+                            "ทรงผลิตผลงานวิจัยเกี่ยวกับเสือดำ"
+                        ],
+                        correct: 0,
+                        explanation: "ด้านการศึกษา พระองค์ทรงส่งเสริมด้านการศึกษา การพัฒนาสื่อการสอน สร้างโรงเรียน และส่งเสริมความเป็นเลิศทางวิชาการ"
+                    },
+                    {
+                        tag: "ท้าวสุรนารี",
+                        q: "ผู้นำกองทัพจากเมืองเวียงจันทน์ที่ยกทัพเข้ามายึดเมืองนครราชสีมาคือผู้ใด?",
+                        options: ["เจ้าอนุวงศ์", "พระยาสุริยเดช", "นายสลับ", "สมเด็จพระนเรศวรมหาราช"],
+                        correct: 0,
+                        explanation: "เจ้าอนุวงศ์แห่งเวียงจันทน์เป็นผู้นำกองทัพเข้ามายึดเมืองนครราชสีมาและกวาดต้อนชาวเมืองไปเป็นเชลยศึก"
+                    },
+                    {
+                        tag: "สืบ นาคะเสถียร",
+                        q: "เขื่อนเชี่ยวหลานมีชื่อเรียกอีกอย่างว่าอะไร?",
+                        options: ["เขื่อนรัชชประภา", "เขื่อนห้วยขาแข้ง", "เขื่อนสัมฤทธิ์", "เขื่อนโต๊ะแดง"],
+                        correct: 0,
+                        explanation: "เขื่อนเชี่ยวหลานมีชื่อเรียกอีกอย่างว่า เขื่อนรัชชประภา หมายถึง แสงสว่างแห่งราชอาณาจักร"
+                    },
+                    {
+                        tag: "สมเด็จพระเจ้าพี่นางเธอฯ",
+                        q: "สมเด็จพระเจ้าพี่นางเธอฯ ทรงเผยแผ่พระพุทธศาสนาด้วยวิธีการใดที่ได้รับการยอมรับในระดับนานาชาติ?",
+                        options: [
+                            "เผยแผ่พระไตรปิฎกฉบับสากลอักษรโรมัน",
+                            "สร้างอนุสาวรีย์กลางเมือง",
+                            "จัดตั้งเขตรักษาพันธุ์สัตว์ป่า",
+                            "แต่งเพลงดนตรีคลาสสิก"
+                        ],
+                        correct: 0,
+                        explanation: "พระองค์ทรงส่งเสริมและเผยแผ่พระพุทธศาสนาด้วยพระไตรปิฎกฉบับสากลอักษรโรมัน ซึ่งได้รับการยอมรับในระดับนานาชาติ"
+                    },
+                    {
+                        tag: "ท้าวสุรนารี",
+                        q: "ระหว่างถูกกวาดต้อนไปเป็นเชลย คุณหญิงโมได้ใช้วิธีการใดเพื่อช่วยชาวเมือง?",
+                        options: [
+                            "ออกอุบายให้ทหารข้าศึกเดินทัพช้าลง วางแผนทำอาวุธ และปลุกระดมพล",
+                            "ยอมเดินตามกองทัพเวียงจันทน์ไปจนถึงประเทศลาว",
+                            "แอบหนีกลับเมืองนครราชสีมาคนเดียว",
+                            "เจรจาขอซื้อเมืองนครราชสีมาคืน"
+                        ],
+                        correct: 0,
+                        explanation: "คุณหญิงโมออกอุบายถ่วงเวลาให้กองทัพเวียงจันทน์เดินทางล่าช้า วางแผนทำอาวุธ และปลุกระดมพลให้เข้มแข็งเพื่อต่อสู้กับข้าศึก"
+                    },
+                    {
+                        tag: "สืบ นาคะเสถียร",
+                        q: "ป่าพรุที่มีขนาดใหญ่ที่สุดในประเทศไทยและมีความอุดมสมบูรณ์มากคือป่าใด?",
+                        options: ["ป่าพรุโต๊ะแดง", "ป่าทุ่งใหญ่นเรศวร", "ป่าห้วยขาแข้ง", "ป่าทุ่งสัมฤทธิ์"],
+                        correct: 0,
+                        explanation: "ป่าพรุโต๊ะแดงเป็นป่าพรุที่มีขนาดใหญ่ที่สุดในประเทศไทย มีความอุดมสมบูรณ์มาก อยู่ในจังหวัดนราธิวาส"
+                    },
+                    {
+                        tag: "สมเด็จพระเจ้าพี่นางเธอฯ",
+                        q: "สมเด็จพระเจ้าพี่นางเธอฯ ทรงพระราชทานพระไตรปิฎกฉบับสากลอักษรโรมันให้แก่ประเทศใดเป็นชุดแรกของโลก?",
+                        options: ["ประเทศลาว", "ประเทศศรีลังกา", "ประเทศญี่ปุ่น", "ประเทศอังกฤษ"],
+                        correct: 1,
+                        explanation: "พระองค์พระราชทานพระไตรปิฎกฉบับสากลอักษรโรมันแก่ประเทศศรีลังกาเป็นชุดแรกของโลก"
+                    },
+                    {
+                        tag: "ท้าวสุรนารี",
+                        q: 'พระมหากษัตริย์พระองค์ใดทรงพระราชทานบรรดาศักดิ์ให้คุณหญิงโมเป็น "ท้าวสุรนารี"?',
+                        options: [
+                            "พระบาทสมเด็จพระนั่งเกล้าเจ้าอยู่หัว (รัชกาลที่ 3)",
+                            "สมเด็จพระนเรศวรมหาราช",
+                            "พระบาทสมเด็จพระเจ้าอยู่หัว รัชกาลที่ 8",
+                            "พระบาทสมเด็จพระเจ้าอยู่หัว รัชกาลที่ 9"
+                        ],
+                        correct: 0,
+                        explanation: "พระบาทสมเด็จพระนั่งเกล้าเจ้าอยู่หัว (รัชกาลที่ 3) ทรงพระกรุณาโปรดเกล้าฯ สถาปนาคุณหญิงโมขึ้นเป็นท้าวสุรนารี"
+                    },
+                    {
+                        tag: "สืบ นาคะเสถียร",
+                        q: "สืบ นาคะเสถียร พยายามเสนอให้ป่าทุ่งใหญ่นเรศวรและป่าห้วยขาแข้งมีฐานะเป็นอะไร?",
+                        options: ["มรดกโลก", "สวนสัตว์เปิด", "เขื่อนเก็บน้ำ", "ตลาดน้ำท่องเที่ยว"],
+                        correct: 0,
+                        explanation: "ท่านพยายามเสนอให้ป่าทุ่งใหญ่นเรศวรและป่าห้วยขาแข้งมีฐานะเป็นมรดกโลก เพื่อเป็นหลักประกันคุ้มครองป่าไม่ให้ถูกทำลาย"
+                    },
+                    {
+                        tag: "สมเด็จพระเจ้าพี่นางเธอฯ",
+                        q: "สมเด็จพระเจ้าพี่นางเธอฯ ทรงนิพนธ์หนังสือเกี่ยวกับเรื่องใด?",
+                        options: [
+                            "สารคดีการท่องเที่ยวในประเทศต่าง ๆ และหนังสือเรื่อง แม่เล่าให้ฟัง",
+                            "ตำราการสู้รบและกลอุบาย",
+                            "คู่มือการอนุรักษ์สัตว์ป่าพรุ",
+                            "ประวัติเมืองนครราชสีมา"
+                        ],
+                        correct: 0,
+                        explanation: 'พระองค์ทรงนิพนธ์หนังสือสารคดีการท่องเที่ยวในประเทศต่าง ๆ และหนังสือเรื่อง "แม่เล่าให้ฟัง"'
+                    },
+                    {
+                        tag: "สืบ นาคะเสถียร",
+                        q: "สัตว์ป่าหายากในป่าพรุโต๊ะแดงที่มีมากกว่า 200 ชนิด ตัวอย่างในบทเรียนได้แก่สัตว์ชนิดใด?",
+                        options: [
+                            "เสือดำ กระรอก 7 สี กระรอกบินแก้มแดง",
+                            "หมีแพนด้า จิงโจ้ เพนกวิน",
+                            "ม้าลาย ยีราฟ สิงโต",
+                            "ปลาวาฬ โลมา ฉลาม"
+                        ],
+                        correct: 0,
+                        explanation: "ในป่าพรุโต๊ะแดงมีสัตว์ป่าหาดูได้ยากกว่า 200 ชนิด เช่น เสือดำ กระรอก 7 สี และกระรอกบินแก้มแดง"
+                    },
+                    {
+                        tag: "ท้าวสุรนารี",
+                        q: "ชาวนครราชสีมาสร้างสิ่งใดเพื่อเป็นที่สักการะและระลึกถึงวีรกรรมของท้าวสุรนารี?",
+                        options: [
+                            "รูปหล่อโลหะประดิษฐานบนแท่นสูงที่บริเวณประตูชุมพล",
+                            "เขื่อนขนาดใหญ่กลางเมือง",
+                            "หอสมุดดนตรีคลาสสิก",
+                            "พิพิธภัณฑ์สัตว์ป่าหายาก"
+                        ],
+                        correct: 0,
+                        explanation: "ชาวนครราชสีมาพร้อมใจกันสร้างรูปหล่อโลหะมาประดิษฐานบนแท่นสูงที่บริเวณประตูชุมพล กลางเมืองนครราชสีมา"
+                    },
+                    {
+                        tag: "สืบ นาคะเสถียร",
+                        q: "ป่าทุ่งใหญ่นเรศวรตั้งขึ้นเพื่อเทิดพระเกียรติพระมหากษัตริย์พระองค์ใด?",
+                        options: [
+                            "สมเด็จพระนเรศวรมหาราช",
+                            "รัชกาลที่ 3",
+                            "รัชกาลที่ 8",
+                            "รัชกาลที่ 9"
+                        ],
+                        correct: 0,
+                        explanation: "ป่าทุ่งใหญ่นเรศวรตั้งขึ้นเพื่อเทิดพระเกียรติสมเด็จพระนเรศวรมหาราชที่เคยหยุดทัพในบริเวณนั้น"
+                    },
+                    {
+                        tag: "สมเด็จพระเจ้าพี่นางเธอฯ",
+                        q: "สมเด็จพระเจ้าพี่นางเธอฯ ทรงสืบสานพระปณิธานของผู้ใดในการช่วยเหลือประชาชนในถิ่นทุรกันดาร?",
+                        options: [
+                            "สมเด็จพระศรีนครินทราบรมราชชนนี (สมเด็จย่า)",
+                            "ท้าวสุรนารี",
+                            "เจ้าอนุวงศ์",
+                            "สืบ นาคะเสถียร"
+                        ],
+                        correct: 0,
+                        explanation: "พระองค์ทรงสืบสานพระปณิธานของสมเด็จย่า โดยทรงเยี่ยมราษฎรและนำหน่วยแพทย์อาสาไปรักษาผู้ป่วยในถิ่นทุรกันดาร"
+                    },
+                    {
+                        tag: "สืบ นาคะเสถียร",
+                        q: "สืบ นาคะเสถียร ค้นพบว่าปัญหาใดของชาวบ้านที่เป็นช่องทางให้กลุ่มผู้แสวงหาผลประโยชน์จ้างมาลักลอบตัดไม้และล่าสัตว์?",
+                        options: [
+                            "ปัญหาความยากจนของชาวบ้าน",
+                            "ปัญหาชาวบ้านไม่มีโรงเรียน",
+                            "ปัญหาชาวบ้านไม่ชอบสัตว์ป่า",
+                            "ปัญหาอากาศหนาวเย็นเกินไป"
+                        ],
+                        correct: 0,
+                        explanation: "สืบ นาคะเสถียร ค้นพบว่าปัญหาความยากจนของชาวบ้านทำให้กลุ่มผู้แสวงหาผลประโยชน์จ้างชาวบ้านไปลักลอบตัดไม้และล่าสัตว์"
+                    },
+                    {
+                        tag: "บุคคลสำคัญ",
+                        q: "ตัวชี้วัดระหว่างทาง ส 4.3 ป.2/1 มุ่งเน้นให้นักเรียนสามารถทำสิ่งใดได้?",
+                        options: [
+                            "ระบุบุคคลที่ทำประโยชน์ต่อท้องถิ่นหรือประเทศชาติ",
+                            "วาดแผนที่ประเทศไทยได้ทุกจังหวัด",
+                            "ท่องจำชื่อสัตว์ป่าได้ครบ 200 ชนิด",
+                            "เล่นดนตรีคลาสสิกได้คล่องแคล่ว"
+                        ],
+                        correct: 0,
+                        explanation: "ตัวชี้วัด ส 4.3 ป.2/1 คือ ระบุบุคคลที่ทำประโยชน์ต่อท้องถิ่นหรือประเทศชาติ"
+                    },
+                    {
+                        tag: "สืบ นาคะเสถียร",
+                        q: "นอกจากงานพิทักษ์ป่าแล้ว สืบ นาคะเสถียร ยังได้ผลิตผลงานด้านใดออกมามากมาย?",
+                        options: [
+                            "ผลงานวิจัยเกี่ยวกับสัตว์ป่า",
+                            "หนังสือสารคดีท่องเที่ยวต่างประเทศ",
+                            "ตำราแพทย์อาสา",
+                            "พระไตรปิฎกอักษรโรมัน"
+                        ],
+                        correct: 0,
+                        explanation: "สืบ นาคะเสถียร ได้ผลิตผลงานวิจัยเกี่ยวกับสัตว์ป่าออกมามากมาย"
+                    },
+                    {
+                        tag: "ท้าวสุรนารี",
+                        q: "ผลจากการต่อสู้ที่ทุ่งสัมฤทธิ์ของชาวเมืองนครราชสีมาภายใต้การนำของคุณหญิงโมเป็นอย่างไร?",
+                        options: [
+                            "กองทัพของเจ้าอนุวงศ์แตกพ่ายไป",
+                            "ชาวเมืองถูกจับไปเป็นเชลยทั้งหมด",
+                            "เมืองนครราชสีมาถูกยึดครองถาวร",
+                            "ทั้งสองฝ่ายไม่ได้ต่อสู้กัน"
+                        ],
+                        correct: 0,
+                        explanation: "เมื่อเดินทางมาถึงทุ่งสัมฤทธิ์ ชาวเมืองได้ต่อสู้กับทหารข้าศึก ส่งผลให้กองทัพของเจ้าอนุวงศ์แตกพ่ายไป"
+                    },
+                    {
+                        tag: "สมเด็จพระเจ้าพี่นางเธอฯ",
+                        q: "มูลนิธิ พอ.สว. ที่สมเด็จพระเจ้าพี่นางเธอฯ ทรงอุปถัมภ์ มีบทบาทสำคัญเกี่ยวข้องกับด้านใด?",
+                        options: [
+                            "การแพทย์และการสาธารณสุข ดูแลสุขภาพประชาชน",
+                            "การอนุรักษ์ป่าพรุในภาคใต้",
+                            "การป้องกันประเทศจากข้าศึก",
+                            "การสร้างเขื่อนกักเก็บน้ำ"
+                        ],
+                        correct: 0,
+                        explanation: "มูลนิธิ พอ.สว. เป็นมูลนิธิด้านการแพทย์และการสาธารณสุข ช่วยเหลือและดูแลสุขภาพของประชาชน"
+                    },
+                    {
+                        tag: "บุคคลสำคัญ",
+                        q: "ข้อความใดต่อไปนี้กล่าวถึงบุคคลสำคัญไม่ถูกต้อง?",
+                        options: [
+                            "บุคคลสำคัญต้องเป็นผู้ที่ทำประโยชน์ต่อส่วนรวม",
+                            "เราควรนำแบบอย่างที่ดีของบุคคลสำคัญมาปฏิบัติ",
+                            "บุคคลสำคัญต้องเป็นนักรบในสงครามเท่านั้น",
+                            "บุคคลสำคัญควรค่าแก่การยกย่องชื่นชม"
+                        ],
+                        correct: 2,
+                        explanation: "บุคคลสำคัญไม่จำเป็นต้องเป็นนักรบเท่านั้น แต่เป็นผู้ทำคุณประโยชน์ในด้านต่าง ๆ เช่น การแพทย์ การศึกษา หรือการอนุรักษ์ธรรมชาติ"
+                    }
+                ]
+            },
+
+            // ---------------------------------------------------------
+            // ชุดที่ 3: แนวข้อสอบรวมชุดที่ 3 (คำศัพท์ สถานที่ และเหตุการณ์สำคัญ)
+            // ---------------------------------------------------------
+            {
+                id: 3,
+                title: "ชุดที่ 3: แนวข้อสอบรวมชุดที่ 3",
+                subtitle: "เน้นคำศัพท์สำคัญ จังหวัด อำเภอ พ.ศ. วันสำคัญ และชื่อมูลนิธิ",
+                icon: "🧩",
+                color: "from-emerald-500 to-teal-500",
+                borderColor: "border-emerald-200",
+                bgLight: "bg-emerald-50",
+                questions: [
+                    {
+                        tag: "สมเด็จพระเจ้าพี่นางเธอฯ",
+                        q: 'คำว่า "พระเชษฐภคินี" หมายถึงใคร?',
+                        options: ["พี่สาว", "น้องสาว", "คุณแม่", "คุณย่า"],
+                        correct: 0,
+                        explanation: "พระเชษฐภคินี หมายถึง พี่สาว"
+                    },
+                    {
+                        tag: "สมเด็จพระเจ้าพี่นางเธอฯ",
+                        q: 'คำว่า "พระปณิธาน" มีความหมายตรงกับข้อใด?',
+                        options: ["การตั้งความปรารถนา", "การค้ำจุน", "การเขียนหนังสือ", "การตั้งไว้"],
+                        correct: 0,
+                        explanation: "พระปณิธาน หมายถึง การตั้งความปรารถนา"
+                    },
+                    {
+                        tag: "สมเด็จพระเจ้าพี่นางเธอฯ",
+                        q: 'คำว่า "พระกรณียกิจ" มีความหมายตรงกับข้อใด?',
+                        options: ["หน้าที่อันพึงทำ", "การเสียชีวิต", "การท่องเที่ยว", "การต่อสู้"],
+                        correct: 0,
+                        explanation: "จากหนังสือเรียนหน้า 172 พระกรณียกิจ หมายถึง หน้าที่อันพึงทำ"
+                    },
+                    {
+                        tag: "สมเด็จพระเจ้าพี่นางเธอฯ",
+                        q: 'คำว่า "อุปถัมภ์" มีความหมายตรงกับข้อใด?',
+                        options: ["การค้ำจุน", "การตั้งไว้", "การเขียน", "การเดินทาง"],
+                        correct: 0,
+                        explanation: "จากหนังสือเรียนหน้า 172 อุปถัมภ์ หมายถึง การค้ำจุน"
+                    },
+                    {
+                        tag: "สมเด็จพระเจ้าพี่นางเธอฯ",
+                        q: 'คำว่า "นิพนธ์" ในประโยค "ทรงนิพนธ์หนังสือเรื่องแม่เล่าให้ฟัง" หมายถึงอะไร?',
+                        options: ["เขียน", "อ่าน", "วาดภาพ", "แจกจ่าย"],
+                        correct: 0,
+                        explanation: "นิพนธ์ หมายถึง เขียน"
+                    },
+                    {
+                        tag: "สมเด็จพระเจ้าพี่นางเธอฯ",
+                        q: 'คำว่า "สิ้นพระชนม์" มีความหมายตรงกับข้อใด?',
+                        options: ["เสียชีวิตหรือตาย", "ประสูติหรือเกิด", "แต่งงาน", "เดินทางไกล"],
+                        correct: 0,
+                        explanation: "สิ้นพระชนม์ หมายถึง เสียชีวิตหรือตาย"
+                    },
+                    {
+                        tag: "ท้าวสุรนารี",
+                        q: 'คำว่า "ประดิษฐาน" ในประโยค "สร้างรูปหล่อโลหะมาประดิษฐานบนแท่นสูง" หมายถึงอะไร?',
+                        options: ["ตั้งไว้", "ขนย้าย", "หลอมโลหะ", "ซ่อมแซม"],
+                        correct: 0,
+                        explanation: "ประดิษฐาน หมายถึง ตั้งไว้"
+                    },
+                    {
+                        tag: "สืบ นาคะเสถียร",
+                        q: 'ชื่อเขื่อน "รัชชประภา" (เขื่อนเชี่ยวหลาน) มีความหมายว่าอย่างไร?',
+                        options: [
+                            "แสงสว่างแห่งราชอาณาจักร",
+                            "ผืนป่าแห่งความหวัง",
+                            "สายน้ำแห่งชีวิต",
+                            "มรดกแห่งแผ่นดิน"
+                        ],
+                        correct: 0,
+                        explanation: "เขื่อนเชี่ยวหลานหรือเขื่อนรัชชประภา หมายถึง แสงสว่างแห่งราชอาณาจักร"
+                    },
+                    {
+                        tag: "สืบ นาคะเสถียร",
+                        q: "เขื่อนเชี่ยวหลาน (เขื่อนรัชชประภา) ตั้งอยู่ในจังหวัดใดของภาคใต้?",
+                        options: ["จังหวัดสุราษฎร์ธานี", "จังหวัดนราธิวาส", "จังหวัดปราจีนบุรี", "จังหวัดกาญจนบุรี"],
+                        correct: 0,
+                        explanation: "เขื่อนเชี่ยวหลานหรือเขื่อนรัชชประภาเป็นป่าที่อยู่ภาคใต้ในเขตจังหวัดสุราษฎร์ธานี"
+                    },
+                    {
+                        tag: "สืบ นาคะเสถียร",
+                        q: "ป่าพรุโต๊ะแดง ตั้งอยู่ในจังหวัดใด?",
+                        options: ["จังหวัดนราธิวาส", "จังหวัดสุราษฎร์ธานี", "จังหวัดอุทัยธานี", "จังหวัดตาก"],
+                        correct: 0,
+                        explanation: "ป่าพรุโต๊ะแดงอยู่ในจังหวัดนราธิวาส"
+                    },
+                    {
+                        tag: "สืบ นาคะเสถียร",
+                        q: "ป่าพรุโต๊ะแดงครอบคลุมพื้นที่ 3 อำเภอใดในจังหวัดนราธิวาส?",
+                        options: [
+                            "อ.ตากใบ อ.สุไหงปาดี อ.สุไหงโกลก",
+                            "อ.เมือง อ.สังขละบุรี อ.ชุมพล",
+                            "อ.ปากช่อง อ.พิมาย อ.สูงเนิน",
+                            "อ.บ้านตาขุน อ.พนม อ.เวียงสระ"
+                        ],
+                        correct: 0,
+                        explanation: "ป่าพรุโต๊ะแดงครอบคลุมพื้นที่ของ 3 อำเภอ คือ อ.ตากใบ อ.สุไหงปาดี และ อ.สุไหงโกลก"
+                    },
+                    {
+                        tag: "สืบ นาคะเสถียร",
+                        q: "เขตรักษาพันธุ์สัตว์ป่าทุ่งใหญ่นเรศวร ตั้งอยู่ที่อำเภอและจังหวัดใด?",
+                        options: [
+                            "อำเภอสังขละบุรี จังหวัดกาญจนบุรี",
+                            "อำเภอเมือง จังหวัดปราจีนบุรี",
+                            "อำเภอตากใบ จังหวัดนราธิวาส",
+                            "อำเภอเมือง จังหวัดนครราชสีมา"
+                        ],
+                        correct: 0,
+                        explanation: "ป่าทุ่งใหญ่นเรศวรตั้งอยู่ที่อำเภอสังขละบุรี จังหวัดกาญจนบุรี"
+                    },
+                    {
+                        tag: "สืบ นาคะเสถียร",
+                        q: "ป่าทุ่งใหญ่นเรศวรและป่าห้วยขาแข้ง มีพื้นที่ครอบคลุม 3 จังหวัดใดบ้าง?",
+                        options: [
+                            "จังหวัดอุทัยธานี จังหวัดกาญจนบุรี และจังหวัดตาก",
+                            "จังหวัดปราจีนบุรี จังหวัดนครราชสีมา และจังหวัดตาก",
+                            "จังหวัดสุราษฎร์ธานี จังหวัดนราธิวาส และจังหวัดกาญจนบุรี",
+                            "จังหวัดอุทัยธานี จังหวัดปราจีนบุรี และจังหวัดนราธิวาส"
+                        ],
+                        correct: 0,
+                        explanation: "ป่าทุ่งใหญ่นเรศวรและป่าห้วยขาแข้งมีพื้นที่ครอบคลุม 3 จังหวัด คือ อุทัยธานี กาญจนบุรี และตาก"
+                    },
+                    {
+                        tag: "สมเด็จพระเจ้าพี่นางเธอฯ",
+                        q: "สมเด็จพระเจ้าพี่นางเธอฯ สิ้นพระชนม์เมื่อวันที่เท่าใด และสิริพระชนมายุเท่าใด?",
+                        options: [
+                            "วันที่ 2 มกราคม พ.ศ. 2551 สิริพระชนมายุ 84 พรรษา",
+                            "วันที่ 1 กันยายน พ.ศ. 2533 สิริพระชนมายุ 40 พรรษา",
+                            "วันที่ 31 ธันวาคม พ.ศ. 2492 สิริพระชนมายุ 84 พรรษา",
+                            "วันที่ 2 มกราคม พ.ศ. 2541 สิริพระชนมายุ 74 พรรษา"
+                        ],
+                        correct: 0,
+                        explanation: "พระองค์สิ้นพระชนม์เมื่อวันที่ 2 มกราคม พ.ศ. 2551 สิริพระชนมายุ 84 พรรษา"
+                    },
+                    {
+                        tag: "ท้าวสุรนารี",
+                        q: "ท้าวสุรนารีเกิดเมื่อประมาณ พ.ศ. ใด และถึงแก่กรรมเมื่อประมาณ พ.ศ. ใด?",
+                        options: [
+                            "เกิดประมาณ พ.ศ. 2314 ถึงแก่กรรมประมาณ พ.ศ. 2395",
+                            "เกิดประมาณ พ.ศ. 2477 ถึงแก่กรรมประมาณ พ.ศ. 2533",
+                            "เกิดประมาณ พ.ศ. 2492 ถึงแก่กรรมประมาณ พ.ศ. 2551",
+                            "เกิดประมาณ พ.ศ. 2300 ถึงแก่กรรมประมาณ พ.ศ. 2400"
+                        ],
+                        correct: 0,
+                        explanation: "ท้าวสุรนารีเกิดเมื่อประมาณ พ.ศ. 2314 และถึงแก่กรรมเมื่อประมาณ พ.ศ. 2395"
+                    },
+                    {
+                        tag: "ท้าวสุรนารี",
+                        q: "ชาวนครราชสีมาสร้างรูปหล่อโลหะท้าวสุรนารีประดิษฐานที่ประตูชุมพลเมื่อ พ.ศ. ใด?",
+                        options: ["พ.ศ. 2477", "พ.ศ. 2395", "พ.ศ. 2314", "พ.ศ. 2492"],
+                        correct: 0,
+                        explanation: "ชาวนครราชสีมาสร้างรูปหล่อโลหะท้าวสุรนารีประดิษฐานที่ประตูชุมพลเมื่อ พ.ศ. 2477"
+                    },
+                    {
+                        tag: "สืบ นาคะเสถียร",
+                        q: "บิดาและมารดาของสืบ นาคะเสถียร มีชื่อว่าอย่างไร?",
+                        options: [
+                            "นายสลับ นาคะเสถียร และนางบุญเยี่ยม นาคะเสถียร",
+                            "พระยาสุริยเดช และคุณหญิงโม",
+                            "นายสืบ นาคะเสถียร และนางโต๊ะแดง",
+                            "นายสัมฤทธิ์ และนางชุมพล"
+                        ],
+                        correct: 0,
+                        explanation: "บิดาของสืบ นาคะเสถียร ชื่อนายสลับ นาคะเสถียร มารดาชื่อนางบุญเยี่ยม นาคะเสถียร"
+                    },
+                    {
+                        tag: "สืบ นาคะเสถียร",
+                        q: "สืบ นาคะเสถียร เกิดเมื่อวันที่เท่าใด?",
+                        options: [
+                            "วันที่ 31 ธันวาคม พ.ศ. 2492",
+                            "วันที่ 1 กันยายน พ.ศ. 2533",
+                            "วันที่ 2 มกราคม พ.ศ. 2551",
+                            "วันที่ 1 มกราคม พ.ศ. 2477"
+                        ],
+                        correct: 0,
+                        explanation: "สืบ นาคะเสถียร เกิดเมื่อวันที่ 31 ธันวาคม พ.ศ. 2492"
+                    },
+                    {
+                        tag: "บุคคลสำคัญ",
+                        q: "ข้อใดจับคู่สถานที่กับจังหวัดได้ถูกต้อง?",
+                        options: [
+                            "ประตูชุมพล — จังหวัดนครราชสีมา",
+                            "เขื่อนเชี่ยวหลาน — จังหวัดนราธิวาส",
+                            "ป่าพรุโต๊ะแดง — จังหวัดกาญจนบุรี",
+                            "ป่าทุ่งใหญ่นเรศวร — จังหวัดสุราษฎร์ธานี"
+                        ],
+                        correct: 0,
+                        explanation: "ประตูชุมพลอยู่ที่กลางเมืองนครราชสีมา (เขื่อนเชี่ยวหลาน = สุราษฎร์ธานี, ป่าพรุโต๊ะแดง = นราธิวาส, ทุ่งใหญ่นเรศวร = กาญจนบุรี)"
+                    },
+                    {
+                        tag: "บุคคลสำคัญ",
+                        q: "ข้อใดจับคู่บุคคลสำคัญกับผลงานได้ถูกต้อง?",
+                        options: [
+                            "สมเด็จพระเจ้าพี่นางเธอฯ — หนังสือเรื่อง แม่เล่าให้ฟัง",
+                            "ท้าวสุรนารี — มูลนิธิโรคไตแห่งประเทศไทย",
+                            "สืบ นาคะเสถียร — พระไตรปิฎกฉบับสากลอักษรโรมัน",
+                            "สมเด็จพระเจ้าพี่นางเธอฯ — ชัยชนะที่ทุ่งสัมฤทธิ์"
+                        ],
+                        correct: 0,
+                        explanation: 'สมเด็จพระเจ้าพี่นางเธอฯ ทรงนิพนธ์หนังสือเรื่อง "แม่เล่าให้ฟัง" และสารคดีท่องเที่ยวในประเทศต่าง ๆ'
+                    }
+                ]
+            },
+
+            // ---------------------------------------------------------
+            // ชุดที่ 4: แนวข้อสอบรวมชุดที่ 4 (วิเคราะห์และนำแบบอย่างไปใช้)
+            // ---------------------------------------------------------
+            {
+                id: 4,
+                title: "ชุดที่ 4: แนวข้อสอบรวมชุดที่ 4",
+                subtitle: "วิเคราะห์สถานการณ์จำลอง ป.2 เปรียบเทียบ และนำแบบอย่างไปใช้",
+                icon: "💡",
+                color: "from-amber-500 to-orange-500",
+                borderColor: "border-amber-200",
+                bgLight: "bg-amber-50",
+                questions: [
+                    {
+                        tag: "บุคคลสำคัญ",
+                        q: '"บุคคลที่ทำ (1) ให้แก่ประเทศชาติและ (2) และได้รับการ (3) ชื่นชมจากบุคคลทั่วไป ถือเป็นบุคคลสำคัญ" ควรเติมคำใดตามลำดับ?',
+                        options: [
+                            "(1) ประโยชน์ (2) ท้องถิ่น (3) ยกย่อง",
+                            "(1) ยกย่อง (2) ประโยชน์ (3) ท้องถิ่น",
+                            "(1) ท้องถิ่น (2) ยกย่อง (3) ประโยชน์",
+                            "(1) ประโยชน์ (2) ยกย่อง (3) ท้องถิ่น"
+                        ],
+                        correct: 0,
+                        explanation: 'จากสรุปความรู้หน้า 177: บุคคลที่ทำ "ประโยชน์" ให้แก่ประเทศชาติและ "ท้องถิ่น" และได้รับการ "ยกย่อง" ชื่นชมจากบุคคลทั่วไปถือเป็นบุคคลสำคัญ'
+                    },
+                    {
+                        tag: "สมเด็จพระเจ้าพี่นางเธอฯ",
+                        q: "น้องต้นกล้าอยากปฏิบัติตนตามแบบอย่างด้านการศึกษาของสมเด็จพระเจ้าพี่นางเธอฯ น้องต้นกล้าควรทำอย่างไร?",
+                        options: [
+                            "ตั้งใจเรียนหนังสือ หมั่นหาความรู้ และช่วยเหลือเพื่อนในการเรียน",
+                            "เล่นเกมจนดึกแล้วไม่ทำการบ้าน",
+                            "แอบหลับในห้องเรียนทุกชั่วโมง",
+                            "ไม่ยอมแบ่งปันหนังสือเรียนให้เพื่อนดู"
+                        ],
+                        correct: 0,
+                        explanation: "สมเด็จพระเจ้าพี่นางเธอฯ ทรงส่งเสริมด้านการศึกษาและความเป็นเลิศทางวิชาการ นักเรียนจึงควรตั้งใจเรียนและหมั่นหาความรู้"
+                    },
+                    {
+                        tag: "ท้าวสุรนารี",
+                        q: "การที่น้องฟ้ากล้าหาญบอกคุณครูเมื่อเห็นเพื่อนถูกแกล้ง สอดคล้องกับแบบอย่างที่ดีของบุคคลสำคัญท่านใดมากที่สุด?",
+                        options: ["ท้าวสุรนารี", "เจ้าอนุวงศ์", "กลุ่มผู้ลักลอบตัดไม้", "ไม่มีข้อถูก"],
+                        correct: 0,
+                        explanation: "ท้าวสุรนารีเป็นแบบอย่างที่ดีด้านความกล้าหาญ กล้าคิดกล้าทำในสิ่งที่ถูกต้องเพื่อปกป้องผู้อื่น"
+                    },
+                    {
+                        tag: "สืบ นาคะเสถียร",
+                        q: "น้องมะลิช่วยรดน้ำต้นไม้ในโรงเรียนและไม่ทิ้งขยะลงพื้น เป็นการปฏิบัติตามแบบอย่างของบุคคลสำคัญท่านใด?",
+                        options: ["สืบ นาคะเสถียร", "เจ้าอนุวงศ์", "พระยาสุริยเดช", "ไม่มีข้อถูก"],
+                        correct: 0,
+                        explanation: "การดูแลต้นไม้และรักษาสิ่งแวดล้อมเป็นการนำแบบอย่างด้านการอนุรักษ์ธรรมชาติของสืบ นาคะเสถียร มาปฏิบัติ"
+                    },
+                    {
+                        tag: "ท้าวสุรนารี",
+                        q: "เหตุใดการที่คุณหญิงโมออกอุบายให้กองทัพเวียงจันทน์เดินทัพช้าลงจึงส่งผลดีต่อชาวเมืองนครราชสีมา?",
+                        options: [
+                            "ทำให้มีเวลาเตรียมตัว วางแผนทำอาวุธ และปลุกระดมใจชาวเมืองให้พร้อมสู้",
+                            "ทำให้ชาวเมืองได้พักผ่อนชมทิวทัศน์",
+                            "ทำให้ทหารข้าศึกได้กินอาหารอิ่มท้อง",
+                            "ทำให้เดินทางถึงเมืองเวียงจันทน์เร็วขึ้น"
+                        ],
+                        correct: 0,
+                        explanation: "การถ่วงเวลาช่วยให้ชาวเมืองมีโอกาสวางแผนทำอาวุธและปลุกระดมพลให้เข้มแข็งจนเอาชนะข้าศึกได้ที่ทุ่งสัมฤทธิ์"
+                    },
+                    {
+                        tag: "สืบ นาคะเสถียร",
+                        q: "เหตุใดสืบ นาคะเสถียร จึงพยายามผลักดันให้ป่าทุ่งใหญ่นเรศวรและป่าห้วยขาแข้งเป็นมรดกโลก?",
+                        options: [
+                            "เพื่อให้เป็นหลักประกันคอยคุ้มครองผืนป่าไม่ให้ถูกทำลาย",
+                            "เพื่อสร้างห้างสรรพสินค้าขนาดใหญ่ในป่า",
+                            "เพื่อเปิดให้คนเข้าไปตัดไม้ได้ง่ายขึ้น",
+                            "เพื่อย้ายสัตว์ป่าทั้งหมดไปอยู่ต่างประเทศ"
+                        ],
+                        correct: 0,
+                        explanation: "ท่านเล็งเห็นว่าฐานะมรดกโลกจะเป็นหลักประกันสำคัญที่จะคอยคุ้มครองผืนป่าไม่ให้ถูกทำลายได้"
+                    },
+                    {
+                        tag: "สมเด็จพระเจ้าพี่นางเธอฯ",
+                        q: "การที่สมเด็จพระเจ้าพี่นางเธอฯ ทรงนำหน่วยแพทย์อาสาไปรักษาผู้ป่วยในถิ่นทุรกันดาร แสดงถึงคุณธรรมข้อใด?",
+                        options: [
+                            "ความมีเมตตากรุณาและห่วงใยสุขภาพของประชาชน",
+                            "ความต้องการชื่อเสียงและเงินทอง",
+                            "ความกล้าหาญในการออกรบ",
+                            "ความชื่นชอบการเดินป่า"
+                        ],
+                        correct: 0,
+                        explanation: "การเสด็จเยี่ยมราษฎรและนำหน่วยแพทย์อาสาไปรักษาผู้ป่วยแสดงถึงพระเมตตาและความห่วงใยต่อสุขภาพของประชาชน"
+                    },
+                    {
+                        tag: "สืบ นาคะเสถียร",
+                        q: "หากไม่มีการแก้ปัญหาความยากจนของชาวบ้านที่อาศัยใกล้ป่า ตามข้อค้นพบของสืบ นาคะเสถียร อาจเกิดผลเสียอย่างไร?",
+                        options: [
+                            "กลุ่มผู้แสวงหาผลประโยชน์อาจจ้างชาวบ้านไปลักลอบตัดไม้และล่าสัตว์",
+                            "สัตว์ป่าจะเพิ่มจำนวนมากเกินไปจนไม่มีที่อยู่",
+                            "ต้นไม้ในป่าจะเติบโตเร็วผิดปกติ",
+                            "ชาวบ้านจะย้ายไปอยู่ต่างประเทศทั้งหมด"
+                        ],
+                        correct: 0,
+                        explanation: "สืบ นาคะเสถียร ค้นพบว่าความยากจนทำให้ชาวบ้านตกเป็นเครื่องมือของกลุ่มผู้แสวงหาผลประโยชน์ในการลักลอบตัดไม้และล่าสัตว์"
+                    },
+                    {
+                        tag: "ท้าวสุรนารี",
+                        q: "ถ้านักเรียนไปเที่ยวชมอนุสาวรีย์ท้าวสุรนารีที่ประตูชุมพล จังหวัดนครราชสีมา ควรปฏิบัติตนอย่างไรจึงจะเหมาะสม?",
+                        options: [
+                            "แสดงความเคารพ สักการะ และรักษาความสะอาดบริเวณนั้น",
+                            "ปีนขึ้นไปถ่ายรูปบนฐานอนุสาวรีย์",
+                            "ขีดเขียนชื่อตนเองลงบนแท่นอนุสาวรีย์",
+                            "วิ่งเล่นส่งเสียงดังรบกวนผู้ที่มาสักการะ"
+                        ],
+                        correct: 0,
+                        explanation: "อนุสาวรีย์ท้าวสุรนารีสร้างขึ้นเพื่อสักการะและระลึกถึงวีรกรรมของท่าน จึงควรแสดงความเคารพและช่วยกันรักษาความสะอาด"
+                    },
+                    {
+                        tag: "สมเด็จพระเจ้าพี่นางเธอฯ",
+                        q: "การที่สมเด็จพระเจ้าพี่นางเธอฯ ทรงเผยแผ่พระไตรปิฎกฉบับสากลอักษรโรมัน มีประโยชน์ต่อโลกอย่างไร?",
+                        options: [
+                            "ทำให้ชาวต่างชาติสามารถศึกษาหลักธรรมทางพระพุทธศาสนาได้กว้างขวางขึ้น",
+                            "ทำให้คนไทยไม่ต้องเรียนภาษาไทย",
+                            "ทำให้ประเทศศรีลังกามีป่าไม้เพิ่มขึ้น",
+                            "ทำให้ดนตรีคลาสสิกเป็นที่นิยมน้อยลง"
+                        ],
+                        correct: 0,
+                        explanation: "พระไตรปิฎกฉบับสากลอักษรโรมันเป็นมาตรฐานสากลที่ได้รับการยอมรับในระดับนานาชาติ ช่วยเผยแผ่พระพุทธศาสนาให้กว้างไกล"
+                    },
+                    {
+                        tag: "บุคคลสำคัญ",
+                        q: "ความเหมือนของสมเด็จพระเจ้าพี่นางเธอฯ ท้าวสุรนารี และสืบ นาคะเสถียร คือข้อใด?",
+                        options: [
+                            "ทั้งสามท่านเสียสละและทำคุณประโยชน์เพื่อส่วนรวมและประเทศชาติ",
+                            "ทั้งสามท่านเกิดในจังหวัดเดียวกัน",
+                            "ทั้งสามท่านมีชีวิตอยู่ในสมัยรัชกาลที่ 3 เหมือนกัน",
+                            "ทั้งสามท่านทำงานด้านการอนุรักษ์สัตว์ป่าเหมือนกัน"
+                        ],
+                        correct: 0,
+                        explanation: "ทั้งสามท่านล้วนเป็นบุคคลสำคัญที่เสียสละและทำคุณประโยชน์ยิ่งใหญ่ให้แก่ท้องถิ่นและประเทศชาติ"
+                    },
+                    {
+                        tag: "สืบ นาคะเสถียร",
+                        q: "คำกล่าวว่า 'สละชีวิต... แลกผืนป่า' สะท้อนถึงความตั้งใจของสืบ นาคะเสถียร ในเรื่องใด?",
+                        options: [
+                            "ความมุ่งมั่นเสียสละอย่างสูงสุดเพื่อให้สังคมตระหนักถึงการอนุรักษ์ป่าไม้และสัตว์ป่า",
+                            "ความต้องการให้สร้างเขื่อนในป่าทุกแห่ง",
+                            "ความต้องการให้ปิดป่าไม่ให้นักวิจัยเข้าไปศึกษา",
+                            "ความเบื่อหน่ายในการทำงานอนุรักษ์"
+                        ],
+                        correct: 0,
+                        explanation: "การเสียสละของสืบ นาคะเสถียร ทำให้ภาครัฐและเอกชนหันมาส่งเสริมและอนุรักษ์ป่าไม้และสัตว์ป่าอย่างกว้างขวาง"
+                    },
+                    {
+                        tag: "บุคคลสำคัญ",
+                        q: "นักเรียนชั้น ป.2 สามารถทำประโยชน์ให้แก่ห้องเรียนและโรงเรียนตามแบบอย่างบุคคลสำคัญได้อย่างไร?",
+                        options: [
+                            "ช่วยกันทำความสะอาดห้องเรียน เก็บขยะ และช่วยเหลือเพื่อน",
+                            "รอให้โตเป็นผู้ใหญ่ก่อนจึงค่อยทำความดี",
+                            "ปล่อยให้ภารโรงทำงานคนเดียวทั้งหมด",
+                            "นำของเล่นมาเล่นในเวลาเรียน"
+                        ],
+                        correct: 0,
+                        explanation: "เด็ก ป.2 สามารถเริ่มทำประโยชน์เพื่อส่วนรวมได้ทันที เช่น ช่วยรักษาความสะอาดและมีน้ำใจต่อเพื่อน"
+                    },
+                    {
+                        tag: "สมเด็จพระเจ้าพี่นางเธอฯ",
+                        q: "หากโรงเรียนจัดกิจกรรมบริจาคเงินสมทบทุนมูลนิธิเด็กโรคหัวใจ การเข้าร่วมกิจกรรมนี้เป็นการสืบสานพระกรณียกิจของท่านใด?",
+                        options: [
+                            "สมเด็จพระเจ้าพี่นางเธอ เจ้าฟ้ากัลยาณิวัฒนาฯ",
+                            "ท้าวสุรนารี",
+                            "สืบ นาคะเสถียร",
+                            "พระยาสุริยเดช"
+                        ],
+                        correct: 0,
+                        explanation: "สมเด็จพระเจ้าพี่นางเธอฯ ทรงอุปถัมภ์มูลนิธิเด็กโรคหัวใจเพื่อช่วยเหลือผู้ป่วยเด็ก"
+                    },
+                    {
+                        tag: "ท้าวสุรนารี",
+                        q: "นอกจากความกล้าหาญแล้ว การที่ท้าวสุรนารีคิดออกอุบายถ่วงเวลากองทัพข้าศึก แสดงว่าท่านมีคุณสมบัติใดอีก?",
+                        options: [
+                            "มีสติปัญญาและไหวพริบที่ดี",
+                            "มีความเกียจคร้านในการเดินทาง",
+                            "มีความกลัวต่อข้าศึก",
+                            "มีความเชี่ยวชาญด้านดนตรี"
+                        ],
+                        correct: 0,
+                        explanation: "การคิดวางแผนและออกอุบายจนเอาชนะข้าศึกได้แสดงถึงสติปัญญาและไหวพริบอันเฉียบแหลมของท้าวสุรนารี"
+                    },
+                    {
+                        tag: "สืบ นาคะเสถียร",
+                        q: "ถ้าป่าพรุโต๊ะแดงถูกทำลายลง จะเกิดผลกระทบอย่างไรตามข้อมูลในบทเรียน?",
+                        options: [
+                            "สัตว์ป่าหายากกว่า 200 ชนิด เช่น เสือดำ กระรอก 7 สี จะขาดที่อยู่อาศัย",
+                            "จังหวัดนครราชสีมาจะไม่มีประตูชุมพล",
+                            "เขื่อนเชี่ยวหลานจะเปลี่ยนชื่อใหม่",
+                            "ไม่มีผลกระทบใด ๆ ต่อธรรมชาติ"
+                        ],
+                        correct: 0,
+                        explanation: "ป่าพรุโต๊ะแดงเป็นแหล่งอาศัยของสัตว์ป่าหายากกว่า 200 ชนิด หากถูกทำลายสัตว์ป่าเหล่านี้จะขาดที่อยู่อาศัย"
+                    },
+                    {
+                        tag: "บุคคลสำคัญ",
+                        q: "จากแผนภาพความคิดในหนังสือเรียนหน้า 176 แนวทางการปฏิบัติตนตามแบบอย่างบุคคลสำคัญข้อใดถูกต้องทั้งหมด?",
+                        options: [
+                            "ตั้งใจเรียน กล้าคิดกล้าทำในสิ่งที่ถูกต้อง ทำเพื่อประโยชน์ส่วนรวม มีความอดทน",
+                            "เห็นแก่ตัว ไม่อดทน ไม่ตั้งใจเรียน ไม่ช่วยส่วนรวม",
+                            "ชอบเอาเปรียบเพื่อน ไม่รักษาความสะอาด",
+                            "กลัวการทำความดี ไม่กล้าแสดงออกในทางที่ถูก"
+                        ],
+                        correct: 0,
+                        explanation: "แนวทางการปฏิบัติตนตามบุคคลสำคัญ ได้แก่ ตั้งใจเรียน กล้าคิดกล้าทำในสิ่งที่ถูกต้อง ทำเพื่อประโยชน์ส่วนรวม และมีความอดทน"
+                    },
+                    {
+                        tag: "สมเด็จพระเจ้าพี่นางเธอฯ",
+                        q: "การที่สมเด็จพระเจ้าพี่นางเธอฯ ทรงประทานทุนด้านดนตรีคลาสสิก มีจุดมุ่งหมายสำคัญอย่างไร?",
+                        options: [
+                            "สนับสนุนให้คนไทยมีความสามารถและเป็นที่ยอมรับในระดับนานาชาติ",
+                            "เพื่อให้เยาวชนไทยเลิกเรียนวิชาอื่นทั้งหมด",
+                            "เพื่อเปิดร้านขายเครื่องดนตรีในท้องถิ่น",
+                            "เพื่อให้ทุกคนย้ายไปอยู่ต่างประเทศ"
+                        ],
+                        correct: 0,
+                        explanation: "พระองค์ทรงสนับสนุนคนไทยให้เป็นที่ยอมรับในระดับนานาชาติ โดยประทานทุนการศึกษาให้เยาวชนไทยไปศึกษาต่อด้านดนตรีคลาสสิก"
+                    },
+                    {
+                        tag: "สืบ นาคะเสถียร",
+                        q: "การก่อตั้ง 'มูลนิธิสืบนาคะเสถียร' หลังจากท่านเสียชีวิต มีจุดประสงค์เพื่ออะไร?",
+                        options: [
+                            "เพื่อสืบทอดเจตนารมณ์ในการอนุรักษ์ป่าไม้และสัตว์ป่าให้คงอยู่สืบต่อไป",
+                            "เพื่อสร้างอนุสาวรีย์ท้าวสุรนารี",
+                            "เพื่อจัดพิมพ์หนังสือสารคดีท่องเที่ยว",
+                            "เพื่อจัดตั้งหน่วยแพทย์อาสาในถิ่นทุรกันดาร"
+                        ],
+                        correct: 0,
+                        explanation: "มูลนิธิสืบนาคะเสถียรก่อตั้งขึ้นเพื่อสืบทอดเจตนารมณ์ในการอนุรักษ์ป่าไม้และสัตว์ป่าให้คงอยู่สืบต่อไป"
+                    },
+                    {
+                        tag: "บุคคลสำคัญ",
+                        q: "ข้อใดเป็นการแสดงความกตัญญูและยกย่องบุคคลสำคัญของท้องถิ่นที่นักเรียนทำได้จริง?",
+                        options: [
+                            "ศึกษาประวัติผลงานและนำข้อคิดที่ดีของท่านมาปฏิบัติในชีวิตประจำวัน",
+                            "จำเพียงแค่ชื่อแต่ไม่สนใจว่าท่านทำความดีอะไร",
+                            "ทำลายป้ายข้อมูลประวัติบุคคลสำคัญ",
+                            "ไม่เข้าร่วมกิจกรรมวันสำคัญของโรงเรียน"
+                        ],
+                        correct: 0,
+                        explanation: "การศึกษาประวัติ ผลงาน และนำแบบอย่างที่ดีมาปฏิบัติจริง เป็นการยกย่องเชิดชูเกียรติบุคคลสำคัญที่ดีที่สุด"
+                    }
+                ]
+            },
+
+            // ---------------------------------------------------------
+            // ชุดที่ 5: แนวข้อสอบรวมชุดที่ 5 (ตะลุยโจทย์จำลองสอบปลายภาค)
+            // ---------------------------------------------------------
+            {
+                id: 5,
+                title: "ชุดที่ 5: แนวข้อสอบรวมชุดที่ 5",
+                subtitle: "ตะลุยโจทย์จำลองสอบปลายภาค ครบทุกประเด็น (ความจำ + วิเคราะห์)",
+                icon: "🏆",
+                color: "from-rose-500 to-pink-500",
+                borderColor: "border-rose-200",
+                bgLight: "bg-rose-50",
+                questions: [
+                    {
+                        tag: "บุคคลสำคัญ",
+                        q: "บุคคลใดต่อไปนี้จัดเป็น 'บุคคลสำคัญของท้องถิ่นหรือประเทศชาติ'?",
+                        options: [
+                            "ผู้ที่ทุ่มเทช่วยเหลือสังคมและทำคุณประโยชน์ให้แก่ส่วนรวม",
+                            "ผู้ที่มีบ้านหลังใหญ่ที่สุดในอำเภอ",
+                            "ผู้ที่ชอบสะสมของเล่นราคาแพง",
+                            "ผู้ที่ชนะการเล่นเกมออนไลน์"
+                        ],
+                        correct: 0,
+                        explanation: "บุคคลสำคัญ คือ ผู้ที่ทำคุณประโยชน์ต่อส่วนรวม ท้องถิ่น หรือประเทศชาติ"
+                    },
+                    {
+                        tag: "สมเด็จพระเจ้าพี่นางเธอฯ",
+                        q: "สมเด็จพระเจ้าพี่นางเธอ เจ้าฟ้ากัลยาณิวัฒนา กรมหลวงนราธิวาสราชนครินทร์ ทรงเป็นพระธิดาพระองค์ที่เท่าใดในสมเด็จพระบรมราชชนกและสมเด็จย่า?",
+                        options: ["พระองค์แรก", "พระองค์ที่สอง", "พระองค์ที่สาม", "พระองค์สุดท้าย"],
+                        correct: 0,
+                        explanation: "พระองค์ทรงเป็นพระธิดาพระองค์แรกในสมเด็จพระบรมราชชนกและสมเด็จพระศรีนครินทราบรมราชชนนี"
+                    },
+                    {
+                        tag: "ท้าวสุรนารี",
+                        q: "เมืองนครราชสีมาตั้งอยู่ในภาคใดของประเทศไทย ซึ่งกองทัพเวียงจันทน์ยกทัพเข้ามาตี?",
+                        options: ["ภาคตะวันออกเฉียงเหนือ", "ภาคใต้", "ภาคเหนือ", "ภาคตะวันตก"],
+                        correct: 0,
+                        explanation: "กองทัพเวียงจันทน์ยกทัพเข้ามาตีหัวเมืองทางภาคตะวันออกเฉียงเหนือของประเทศไทย รวมทั้งเมืองนครราชสีมา"
+                    },
+                    {
+                        tag: "สืบ นาคะเสถียร",
+                        q: "สืบ นาคะเสถียร เสียชีวิตเมื่อวันที่เท่าใด และ พ.ศ. ใด?",
+                        options: [
+                            "วันที่ 1 กันยายน พ.ศ. 2533",
+                            "วันที่ 31 ธันวาคม พ.ศ. 2492",
+                            "วันที่ 2 มกราคม พ.ศ. 2551",
+                            "วันที่ 1 กันยายน พ.ศ. 2551"
+                        ],
+                        correct: 0,
+                        explanation: "สืบ นาคะเสถียร เสียชีวิตเมื่อวันที่ 1 กันยายน พ.ศ. 2533"
+                    },
+                    {
+                        tag: "สมเด็จพระเจ้าพี่นางเธอฯ",
+                        q: "ข้อใดไม่ใช่พระกรณียกิจของสมเด็จพระเจ้าพี่นางเธอ เจ้าฟ้ากัลยาณิวัฒนาฯ?",
+                        options: [
+                            "ทรงนำชาวเมืองนครราชสีมาต่อสู้ที่ทุ่งสัมฤทธิ์",
+                            "ทรงอุปถัมภ์มูลนิธิโรคไตแห่งประเทศไทย",
+                            "ทรงเผยแผ่พระไตรปิฎกฉบับสากลอักษรโรมัน",
+                            "ทรงพัฒนาสื่อการสอนและสร้างโรงเรียน"
+                        ],
+                        correct: 0,
+                        explanation: "การนำชาวเมืองนครราชสีมาต่อสู้ที่ทุ่งสัมฤทธิ์เป็นวีรกรรมของท้าวสุรนารี"
+                    },
+                    {
+                        tag: "ท้าวสุรนารี",
+                        q: "ข้อใดเรียงลำดับเหตุการณ์ในประวัติของท้าวสุรนารีได้ถูกต้อง?",
+                        options: [
+                            "ถูกกวาดต้อนเป็นเชลย → ออกอุบายถ่วงเวลา → ชนะที่ทุ่งสัมฤทธิ์ → ได้รับพระราชทานบรรดาศักดิ์เป็นท้าวสุรนารี",
+                            "ได้รับบรรดาศักดิ์เป็นท้าวสุรนารี → ถูกกวาดต้อนเป็นเชลย → ชนะที่ทุ่งสัมฤทธิ์",
+                            "สร้างอนุสาวรีย์ที่ประตูชุมพล → ชนะที่ทุ่งสัมฤทธิ์ → สมรสกับพระยาสุริยเดช",
+                            "ชนะที่ทุ่งสัมฤทธิ์ → ถูกกวาดต้อนเป็นเชลย → ออกอุบายถ่วงเวลา"
+                        ],
+                        correct: 0,
+                        explanation: "คุณหญิงโมถูกกวาดต้อนเป็นเชลย จึงออกอุบายถ่วงเวลาและนำชาวเมืองสู้ชนะที่ทุ่งสัมฤทธิ์ ต่อมารัชกาลที่ 3 จึงพระราชทานบรรดาศักดิ์เป็นท้าวสุรนารี"
+                    },
+                    {
+                        tag: "สืบ นาคะเสถียร",
+                        q: "ข้อใดไม่ใช่พื้นที่ป่าหรือสถานที่ที่กล่าวถึงในประวัติการอนุรักษ์ของสืบ นาคะเสถียร?",
+                        options: [
+                            "ทุ่งสัมฤทธิ์",
+                            "เขื่อนเชี่ยวหลาน (เขื่อนรัชชประภา)",
+                            "ป่าพรุโต๊ะแดง",
+                            "ป่าทุ่งใหญ่นเรศวรและป่าห้วยขาแข้ง"
+                        ],
+                        correct: 0,
+                        explanation: "ทุ่งสัมฤทธิ์เป็นสถานที่ต่อสู้ของท้าวสุรนารี ส่วนอีก 3 แห่งเป็นพื้นที่ป่าอนุรักษ์ในเรื่องสืบ นาคะเสถียร"
+                    },
+                    {
+                        tag: "สมเด็จพระเจ้าพี่นางเธอฯ",
+                        q: "พระบาทสมเด็จพระเจ้าอยู่หัวรัชกาลใดที่สมเด็จพระเจ้าพี่นางเธอฯ ทรงเป็นพระเชษฐภคินี (พี่สาว)?",
+                        options: ["รัชกาลที่ 8 และรัชกาลที่ 9", "รัชกาลที่ 3 และรัชกาลที่ 4", "รัชกาลที่ 1 และรัชกาลที่ 2", "รัชกาลที่ 6 และรัชกาลที่ 7"],
+                        correct: 0,
+                        explanation: "พระองค์ทรงเป็นพระเชษฐภคินี (พี่สาว) ของรัชกาลที่ 8 และรัชกาลที่ 9"
+                    },
+                    {
+                        tag: "ท้าวสุรนารี",
+                        q: "อนุสาวรีย์ท้าวสุรนารีที่ประตูชุมพลสร้างขึ้นจากวัสดุใด?",
+                        options: ["รูปหล่อโลหะ", "ไม้สักแกะสลัก", "ดินเหนียวปั้น", "กระดาษอัด"],
+                        correct: 0,
+                        explanation: "ชาวนครราชสีมาพร้อมใจกันสร้างรูปหล่อโลหะของท้าวสุรนารีมาประดิษฐานบนแท่นสูงที่บริเวณประตูชุมพล"
+                    },
+                    {
+                        tag: "สืบ นาคะเสถียร",
+                        q: "จังหวัดใดต่อไปนี้ไม่ได้อยู่ในเขตพื้นที่ครอบคลุมของป่าทุ่งใหญ่นเรศวรและป่าห้วยขาแข้ง?",
+                        options: ["จังหวัดนครราชสีมา", "จังหวัดอุทัยธานี", "จังหวัดกาญจนบุรี", "จังหวัดตาก"],
+                        correct: 0,
+                        explanation: "ป่าทุ่งใหญ่นเรศวรและป่าห้วยขาแข้งครอบคลุม 3 จังหวัด คือ อุทัยธานี กาญจนบุรี และตาก (ไม่รวมนครราชสีมา)"
+                    },
+                    {
+                        tag: "สมเด็จพระเจ้าพี่นางเธอฯ",
+                        q: 'หนังสือเรื่อง "แม่เล่าให้ฟัง" เป็นพระนิพนธ์ของบุคคลสำคัญท่านใด?',
+                        options: [
+                            "สมเด็จพระเจ้าพี่นางเธอ เจ้าฟ้ากัลยาณิวัฒนาฯ",
+                            "ท้าวสุรนารี",
+                            "สืบ นาคะเสถียร",
+                            "นางบุญเยี่ยม นาคะเสถียร"
+                        ],
+                        correct: 0,
+                        explanation: 'สมเด็จพระเจ้าพี่นางเธอฯ ทรงนิพนธ์หนังสือเรื่อง "แม่เล่าให้ฟัง" และสารคดีท่องเที่ยวในประเทศต่าง ๆ'
+                    },
+                    {
+                        tag: "สืบ นาคะเสถียร",
+                        q: "เพราะเหตุใดป่าทุ่งใหญ่นเรศวรจึงมีชื่อว่า 'นเรศวร'?",
+                        options: [
+                            "ตั้งขึ้นเพื่อเทิดพระเกียรติสมเด็จพระนเรศวรมหาราชที่เคยหยุดทัพในบริเวณนั้น",
+                            "เพราะสมเด็จพระนเรศวรมหาราชทรงสร้างเขื่อนไว้",
+                            "เพราะเป็นชื่อสัตว์ป่าหายากในจังหวัดกาญจนบุรี",
+                            "เพราะเป็นชื่อบิดาของสืบ นาคะเสถียร"
+                        ],
+                        correct: 0,
+                        explanation: "ป่าทุ่งใหญ่นเรศวรตั้งขึ้นเพื่อเทิดพระเกียรติสมเด็จพระนเรศวรมหาราชที่เคยหยุดทัพในบริเวณทุ่งเขตรักษาพันธุ์สัตว์ป่าแห่งนั้น"
+                    },
+                    {
+                        tag: "ท้าวสุรนารี",
+                        q: "ตำแหน่งของพระยาสุริยเดช สามีของท้าวสุรนารี คือตำแหน่งใด?",
+                        options: ["ปลัดเมืองนครราชสีมา", "เจ้าเมืองเวียงจันทน์", "หัวหน้าเขตรักษาพันธุ์สัตว์ป่า", "นายแพทย์อาสา"],
+                        correct: 0,
+                        explanation: "พระยาสุริยเดชดำรงตำแหน่งปลัดเมืองนครราชสีมา"
+                    },
+                    {
+                        tag: "สมเด็จพระเจ้าพี่นางเธอฯ",
+                        q: "คำศัพท์คู่ใดมีความหมายตรงกันถูกต้อง?",
+                        options: [
+                            "อุปถัมภ์ = การค้ำจุน",
+                            "พระปณิธาน = พี่สาว",
+                            "นิพนธ์ = ตั้งไว้",
+                            "ประดิษฐาน = หน้าที่อันพึงทำ"
+                        ],
+                        correct: 0,
+                        explanation: "อุปถัมภ์ = การค้ำจุน (ส่วนพระปณิธาน = การตั้งความปรารถนา, นิพนธ์ = เขียน, ประดิษฐาน = ตั้งไว้)"
+                    },
+                    {
+                        tag: "สืบ นาคะเสถียร",
+                        q: "สัตว์ป่าหายากชนิดใดที่พบในป่าพรุโต๊ะแดง จังหวัดนราธิวาส?",
+                        options: ["กระรอก 7 สี", "นกเพนกวิน", "หมีขั้วโลก", "อูฐ"],
+                        correct: 0,
+                        explanation: "ป่าพรุโต๊ะแดงมีสัตว์ป่าหาดูได้ยากกว่า 200 ชนิด เช่น เสือดำ กระรอก 7 สี และกระรอกบินแก้มแดง"
+                    },
+                    {
+                        tag: "บุคคลสำคัญ",
+                        q: "หากเพื่อนชวนนักเรียนไปเด็ดดอกไม้และหักกิ่งไม้ในสวนสาธารณะ นักเรียนควรทำอย่างไรตามแบบอย่างของสืบ นาคะเสถียร?",
+                        options: [
+                            "ปฏิเสธและชวนเพื่อนช่วยกันดูแลรักษาต้นไม้แทน",
+                            "รีบช่วยเพื่อนเด็ดดอกไม้ให้ได้มากที่สุด",
+                            "ยืนดูเฉย ๆ แล้วไม่พูดอะไร",
+                            "ชวนเพื่อนไปจับสัตว์ในสวนสาธารณะแทน"
+                        ],
+                        correct: 0,
+                        explanation: "การกล้าปฏิเสธสิ่งที่ไม่ถูกต้องและช่วยกันดูแลรักษาต้นไม้เป็นการปฏิบัติตามแบบอย่างของสืบ นาคะเสถียร"
+                    },
+                    {
+                        tag: "สมเด็จพระเจ้าพี่นางเธอฯ",
+                        q: "การที่ประชาชนในถิ่นทุรกันดารได้รับการตรวจรักษาจากหน่วยแพทย์อาสา ส่งผลดีอย่างไร?",
+                        options: [
+                            "ประชาชนมีสุขภาพแข็งแรง ไม่เจ็บป่วย และมีคุณภาพชีวิตที่ดีขึ้น",
+                            "ประชาชนไม่ต้องเรียนหนังสือ",
+                            "ประชาชนย้ายออกจากหมู่บ้านทั้งหมด",
+                            "ป่าไม้ในภาคใต้มีพื้นที่เพิ่มขึ้น"
+                        ],
+                        correct: 0,
+                        explanation: "พระกรณียกิจด้านการแพทย์ทำให้ราษฎรในถิ่นทุรกันดารมีสุขภาพที่ดีขึ้น ไม่เจ็บป่วย"
+                    },
+                    {
+                        tag: "ท้าวสุรนารี",
+                        q: "เหตุใดพระบาทสมเด็จพระนั่งเกล้าเจ้าอยู่หัว (รัชกาลที่ 3) จึงพระราชทานบรรดาศักดิ์ให้คุณหญิงโมเป็นท้าวสุรนารี?",
+                        options: [
+                            "เพื่อเป็นเกียรติแก่คุณหญิงโมที่ได้สร้างวีรกรรมกล้าหาญปกป้องเมืองนครราชสีมา",
+                            "เพราะคุณหญิงโมแต่งหนังสือสารคดีท่องเที่ยว",
+                            "เพราะคุณหญิงโมเป็นผู้ค้นพบป่าพรุโต๊ะแดง",
+                            "เพราะคุณหญิงโมเป็นแพทย์อาสา"
+                        ],
+                        correct: 0,
+                        explanation: "วีรกรรมอันกล้าหาญของคุณหญิงโมที่ทุ่งสัมฤทธิ์เป็นที่เล่าขาน รัชกาลที่ 3 จึงพระราชทานบรรดาศักดิ์เป็นท้าวสุรนารีเพื่อเป็นเกียรติสืบไป"
+                    },
+                    {
+                        tag: "สืบ นาคะเสถียร",
+                        q: "การเรียกร้องและพยายามอนุรักษ์ป่าไม้ของสืบ นาคะเสถียร ส่งผลต่อสังคมไทยในปัจจุบันอย่างไร?",
+                        options: [
+                            "ทำให้ทั้งภาครัฐและเอกชนร่วมกันส่งเสริมและอนุรักษ์ธรรมชาติอย่างกว้างขวาง",
+                            "ทำให้คนไทยเลิกปลูกต้นไม้",
+                            "ทำให้ไม่มีใครรู้จักป่าทุ่งใหญ่นเรศวร",
+                            "ทำให้สัตว์ป่าหายากลดลงทุกปี"
+                        ],
+                        correct: 0,
+                        explanation: "ความทุ่มเทของท่านทำให้เกิดการส่งเสริมและอนุรักษ์ธรรมชาติอย่างกว้างขวางทั้งภาครัฐและเอกชน"
+                    },
+                    {
+                        tag: "บุคคลสำคัญ",
+                        q: "ข้อสรุปใดกล่าวถึงประโยชน์ของการเรียนรู้เรื่องบุคคลสำคัญของชาติและท้องถิ่นได้ดีที่สุด?",
+                        options: [
+                            "ได้รู้จักผู้ทำคุณประโยชน์และนำแบบอย่างที่ดีมาปรับใช้ในการดำเนินชีวิต",
+                            "ได้จำเฉพาะวันเดือนปีเกิดไปใช้สอบอย่างเดียว",
+                            "ได้รู้ว่าจังหวัดไหนใหญ่ที่สุดในประเทศไทย",
+                            "ได้รู้ว่าใครมีเงินมากที่สุดในประวัติศาสตร์"
+                        ],
+                        correct: 0,
+                        explanation: "การเรียนรู้ประวัติบุคคลสำคัญช่วยให้เราซาบซึ้งในคุณความดีและนำแบบอย่างที่ดีมาปฏิบัติในชีวิตประจำวัน"
+                    }
+                ]
+            }
+        ];
+
+        // =========================================================
+        // 2. ตัวแปรสถานะของแอปพลิเคชัน (State)
+        // =========================================================
+        const STORAGE_KEY = 'history_p2_unit3_100q_stats_v2';
+        const THAI_LABELS = ['ก.', 'ข.', 'ค.', 'ง.'];
+        const OPTION_BADGE_COLORS = [
+            'bg-sky-500 text-white',
+            'bg-amber-500 text-white',
+            'bg-purple-500 text-white',
+            'bg-rose-500 text-white'
+        ];
+        const TAG_STYLES = {
+            'บุคคลสำคัญ': 'bg-sky-100 text-sky-800',
+            'สมเด็จพระเจ้าพี่นางเธอฯ': 'bg-purple-100 text-purple-800',
+            'ท้าวสุรนารี': 'bg-rose-100 text-rose-800',
+            'สืบ นาคะเสถียร': 'bg-emerald-100 text-emerald-800'
+        };
+
+        let state = {
+            mode: 'practice',        // 'practice' หรือ 'exam'
+            shuffleOptions: false,   // สลับลำดับตัวเลือก ก-ง
+            soundEnabled: true,      // เปิดเสียงเอฟเฟกต์
+            currentSetIndex: 0,      // ชุดข้อสอบที่กำลังทำ (0-4)
+            isRetryWrongMode: false, // กำลังฝึกทำเฉพาะข้อที่ผิดหรือไม่
+            currentQuestionIndex: 0, // ข้อที่กำลังทำ
+            score: 0,                // คะแนนปัจจุบัน
+            preparedQuestions: [],   // ข้อสอบที่จัดเตรียมแล้ว
+            userAnswers: [],         // คำตอบของแต่ละข้อ
+            answeredFlags: []        // บันทึกว่าข้อไหนตอบแล้ว (สำหรับโหมดฝึกทำ)
+        };
+
+        // =========================================================
+        // 3. ระบบเสียงเอฟเฟกต์ด้วย Web Audio API
+        // =========================================================
+        let audioCtx = null;
+
+        function initAudio() {
+            if (!audioCtx) {
+                const AudioContext = window.AudioContext || window.webkitAudioContext;
+                if (AudioContext) audioCtx = new AudioContext();
+            }
+            if (audioCtx && audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+        }
+
+        function playSound(type) {
+            if (!state.soundEnabled) return;
+            try {
+                initAudio();
+                if (!audioCtx) return;
+
+                const now = audioCtx.currentTime;
+                if (type === 'click') {
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(520, now);
+                    osc.frequency.exponentialRampToValueAtTime(300, now + 0.07);
+                    gain.gain.setValueAtTime(0.1, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.07);
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start(now);
+                    osc.stop(now + 0.07);
+                } else if (type === 'correct') {
+                    [523.25, 659.25, 783.99].forEach((freq, i) => {
+                        const osc = audioCtx.createOscillator();
+                        const gain = audioCtx.createGain();
+                        osc.type = 'triangle';
+                        osc.frequency.setValueAtTime(freq, now + i * 0.08);
+                        gain.gain.setValueAtTime(0.14, now + i * 0.08);
+                        gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.08 + 0.18);
+                        osc.connect(gain);
+                        gain.connect(audioCtx.destination);
+                        osc.start(now + i * 0.08);
+                        osc.stop(now + i * 0.08 + 0.18);
+                    });
+                } else if (type === 'wrong') {
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(280, now);
+                    osc.frequency.linearRampToValueAtTime(200, now + 0.2);
+                    gain.gain.setValueAtTime(0.14, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start(now);
+                    osc.stop(now + 0.22);
+                } else if (type === 'celebrate') {
+                    [523.25, 659.25, 783.99, 1046.50].forEach((freq, i) => {
+                        const osc = audioCtx.createOscillator();
+                        const gain = audioCtx.createGain();
+                        osc.type = 'triangle';
+                        osc.frequency.setValueAtTime(freq, now + i * 0.11);
+                        gain.gain.setValueAtTime(0.17, now + i * 0.11);
+                        gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.11 + 0.35);
+                        osc.connect(gain);
+                        gain.connect(audioCtx.destination);
+                        osc.start(now + i * 0.11);
+                        osc.stop(now + i * 0.11 + 0.35);
+                    });
+                }
+            } catch (e) {
+                console.warn('Audio skipped:', e);
+            }
+        }
+
+        // =========================================================
+        // 4. ระบบอ่านออกเสียงโจทย์และตัวเลือก (Web Speech API th-TH)
+        // =========================================================
+        function stopSpeaking() {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+            }
+            const btnText = document.getElementById('btn-speak-text');
+            const btnIcon = document.getElementById('btn-speak-icon');
+            if (btnText) btnText.textContent = 'อ่านโจทย์และตัวเลือก';
+            if (btnIcon) btnIcon.textContent = '🔊';
+        }
+
+        function speakCurrentQuestion() {
+            if (!('speechSynthesis' in window)) return;
+
+            if (window.speechSynthesis.speaking) {
+                stopSpeaking();
+                return;
+            }
+
+            const qObj = state.preparedQuestions[state.currentQuestionIndex];
+            if (!qObj) return;
+
+            const spokenLabels = ['กอ ไก่', 'ขอ ไข่', 'คอ ควาย', 'งอ งู'];
+            const optionsText = qObj.options.map((o, i) => `${spokenLabels[i]} ${o.text}`).join(' ... ');
+            const fullText = `ข้อที่ ${state.currentQuestionIndex + 1} ... ${qObj.q} ... ${optionsText}`;
+
+            const utterance = new SpeechSynthesisUtterance(fullText);
+            utterance.lang = 'th-TH';
+            utterance.rate = 0.92;
+            utterance.pitch = 1.05;
+
+            const btnText = document.getElementById('btn-speak-text');
+            const btnIcon = document.getElementById('btn-speak-icon');
+
+            utterance.onstart = () => {
+                if (btnText) btnText.textContent = 'หยุดอ่าน';
+                if (btnIcon) btnIcon.textContent = '⏹️';
+            };
+            utterance.onend = () => stopSpeaking();
+            utterance.onerror = () => stopSpeaking();
+
+            window.speechSynthesis.speak(utterance);
+        }
+
+        // =========================================================
+        // 5. จัดการสถิติใน localStorage
+        // =========================================================
+        function loadStats() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                return raw ? JSON.parse(raw) : {};
+            } catch (e) {
+                return {};
+            }
+        }
+
+        function saveSetScore(setId, newScore) {
+            try {
+                const stats = loadStats();
+                const currentBest = stats[setId] !== undefined ? stats[setId] : -1;
+                if (newScore > currentBest) {
+                    stats[setId] = newScore;
+                    localStorage.setItem(STORAGE_KEY, JSON.stringify(stats));
+                }
+            } catch (e) {
+                console.warn('Could not save stats:', e);
+            }
+        }
+
+        function getStarsCount(score, total = 20) {
+            const pct = (score / total) * 100;
+            if (pct >= 80) return 3;
+            if (pct >= 50) return 2;
+            return 1;
+        }
+
+        function renderStarsHTML(score, total = 20) {
+            if (score === undefined || score === null) {
+                return '<span class="text-slate-300 text-lg tracking-wider">☆☆☆</span>';
+            }
+            const count = getStarsCount(score, total);
+            return '<span class="text-amber-400 text-lg tracking-wider">' + '★'.repeat(count) + '</span>' +
+                   '<span class="text-slate-300 text-lg tracking-wider">' + '☆'.repeat(3 - count) + '</span>';
+        }
+
+        // =========================================================
+        // 6. การแสดงผลหน้าแรก (Dashboard)
+        // =========================================================
+        function setMode(mode) {
+            playSound('click');
+            state.mode = mode;
+            updateModeButtons();
+        }
+
+        function updateModeButtons() {
+            const btnPractice = document.getElementById('btn-mode-practice');
+            const btnExam = document.getElementById('btn-mode-exam');
+
+            if (state.mode === 'practice') {
+                btnPractice.className = 'p-3.5 rounded-2xl border-2 text-left transition-all flex flex-col gap-1 bg-emerald-50 border-emerald-400 text-emerald-800 shadow-sm';
+                btnExam.className = 'p-3.5 rounded-2xl border-2 text-left transition-all flex flex-col gap-1 bg-white border-slate-200 text-slate-500 hover:bg-slate-50';
+            } else {
+                btnExam.className = 'p-3.5 rounded-2xl border-2 text-left transition-all flex flex-col gap-1 bg-sky-50 border-sky-400 text-sky-800 shadow-sm';
+                btnPractice.className = 'p-3.5 rounded-2xl border-2 text-left transition-all flex flex-col gap-1 bg-white border-slate-200 text-slate-500 hover:bg-slate-50';
+            }
+        }
+
+        function toggleSetting(key) {
+            if (key === 'shuffle') {
+                state.shuffleOptions = document.getElementById('toggle-shuffle').checked;
+            } else if (key === 'sound') {
+                state.soundEnabled = document.getElementById('toggle-sound').checked;
+            }
+            playSound('click');
+        }
+
+        function renderDashboard() {
+            const grid = document.getElementById('quiz-sets-grid');
+            const stats = loadStats();
+            grid.innerHTML = '';
+
+            let totalBest = 0;
+            let totalStars = 0;
+
+            QUIZ_SETS.forEach((set, index) => {
+                const bestScore = stats[set.id];
+                const hasPlayed = bestScore !== undefined;
+                if (hasPlayed) {
+                    totalBest += bestScore;
+                    totalStars += getStarsCount(bestScore, set.questions.length);
+                }
+
+                const pct = hasPlayed ? Math.round((bestScore / set.questions.length) * 100) : 0;
+
+                const card = document.createElement('div');
+                card.className = `bg-white rounded-3xl p-5 shadow-md hover:shadow-xl border-2 ${set.borderColor} transition-all transform hover:-translate-y-1 flex flex-col justify-between gap-3.5`;
+
+                card.innerHTML = `
+                    <div class="flex items-start gap-3.5">
+                        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br ${set.color} text-white text-3xl flex items-center justify-center shadow-md shrink-0">
+                            ${set.icon}
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <h3 class="font-heading font-bold text-slate-800 text-base sm:text-lg leading-snug">
+                                ${set.title}
+                            </h3>
+                            <p class="text-xs text-slate-500 mt-0.5 leading-snug">${set.subtitle}</p>
+                            <div class="flex flex-wrap items-center gap-2 mt-2 text-xs font-medium">
+                                <span class="${set.bgLight} px-2.5 py-0.5 rounded-lg text-slate-700 font-heading">20 ข้อ</span>
+                                <span>สูงสุด: <strong class="${hasPlayed ? 'text-emerald-600' : 'text-slate-400'}">${hasPlayed ? bestScore + '/20' : 'ยังไม่เคยทำ'}</strong></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- แถบความคืบหน้าของแต่ละชุด -->
+                    <div class="w-full bg-slate-100 rounded-full h-2 overflow-hidden">
+                        <div class="bg-gradient-to-r ${set.color} h-2 rounded-full transition-all duration-500" style="width: ${pct}%;"></div>
+                    </div>
+
+                    <div class="flex items-center justify-between pt-1">
+                        <div class="flex items-center gap-1" title="ดาวรางวัล">
+                            ${renderStarsHTML(bestScore, set.questions.length)}
+                        </div>
+                        <button onclick="startQuiz(${index})" class="bg-gradient-to-r ${set.color} text-white font-heading font-semibold px-5 py-2 rounded-xl shadow hover:opacity-95 active:scale-95 transition text-sm sm:text-base">
+                            เริ่มทำข้อสอบ ▶
+                        </button>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+
+            // อัปเดตสถิติรวม 100 ข้อ
+            document.getElementById('total-best-score').textContent = totalBest;
+            document.getElementById('total-stars-count').textContent = totalStars;
+            document.getElementById('total-progress-bar').style.width = `${totalBest}%`;
+        }
+
+        function switchView(viewId) {
+            stopSpeaking();
+            ['view-dashboard', 'view-quiz', 'view-result'].forEach(id => {
+                document.getElementById(id).classList.add('hidden');
+            });
+            document.getElementById(viewId).classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function showDashboard() {
+            playSound('click');
+            renderDashboard();
+            switchView('view-dashboard');
+        }
+
+        // =========================================================
+        // 7. การเริ่มและดำเนินหน้าทำข้อสอบ (Quiz Flow)
+        // =========================================================
+        function prepareQuestionList(rawQuestions) {
+            return rawQuestions.map(item => {
+                const mappedOptions = item.options.map((text, idx) => ({
+                    text: text,
+                    isCorrect: idx === item.correct
+                }));
+
+                if (state.shuffleOptions) {
+                    for (let i = mappedOptions.length - 1; i > 0; i--) {
+                        const j = Math.floor(Math.random() * (i + 1));
+                        [mappedOptions[i], mappedOptions[j]] = [mappedOptions[j], mappedOptions[i]];
+                    }
+                }
+
+                return {
+                    tag: item.tag,
+                    q: item.q,
+                    options: mappedOptions,
+                    explanation: item.explanation
+                };
+            });
+        }
+
+        function startQuiz(setIndex, customQuestions = null) {
+            playSound('click');
+            state.currentSetIndex = setIndex;
+            state.isRetryWrongMode = customQuestions !== null;
+            state.currentQuestionIndex = 0;
+            state.score = 0;
+
+            const setObj = QUIZ_SETS[setIndex];
+            state.preparedQuestions = customQuestions ? customQuestions : prepareQuestionList(setObj.questions);
+            state.userAnswers = new Array(state.preparedQuestions.length).fill(undefined);
+            state.answeredFlags = new Array(state.preparedQuestions.length).fill(false);
+
+            // อัปเดตส่วนหัวของหน้าทำข้อสอบ
+            document.getElementById('quiz-set-title').textContent = state.isRetryWrongMode
+                ? `🎯 ฝึกทำข้อที่ตอบผิด (${setObj.title})`
+                : setObj.title;
+
+            document.getElementById('quiz-mode-badge').textContent = state.mode === 'practice'
+                ? '🌱 โหมดฝึกทำ (เฉลยทันที)'
+                : '📝 โหมดจำลองสอบจริง (ตรวจเมื่อส่งคำตอบ)';
+
+            const scorePill = document.getElementById('quiz-score-pill');
+            const examNavPanel = document.getElementById('exam-navigator-panel');
+
+            if (state.mode === 'practice') {
+                scorePill.classList.remove('hidden');
+                examNavPanel.classList.add('hidden');
+                document.getElementById('current-score').textContent = '0';
+            } else {
+                scorePill.classList.add('hidden');
+                examNavPanel.classList.remove('hidden');
+                document.getElementById('exam-total-count').textContent = state.preparedQuestions.length;
+                renderExamNavigator();
+            }
+
+            switchView('view-quiz');
+            renderQuestion();
+        }
+
+        function renderExamNavigator() {
+            const grid = document.getElementById('exam-navigator-grid');
+            grid.innerHTML = '';
+            let answeredCount = 0;
+
+            state.preparedQuestions.forEach((_, idx) => {
+                const isAnswered = state.userAnswers[idx] !== undefined;
+                if (isAnswered) answeredCount++;
+                const isCurrent = idx === state.currentQuestionIndex;
+
+                const btn = document.createElement('button');
+                btn.onclick = () => jumpToQuestion(idx);
+                btn.textContent = idx + 1;
+
+                let cls = 'h-8 sm:h-9 rounded-xl font-heading font-bold text-xs sm:text-sm transition flex items-center justify-center ';
+                if (isCurrent) {
+                    cls += 'ring-2 ring-sky-500 ring-offset-1 ';
+                }
+                if (isAnswered) {
+                    cls += 'bg-emerald-500 text-white hover:bg-emerald-600';
+                } else {
+                    cls += 'bg-slate-100 text-slate-600 hover:bg-slate-200';
+                }
+
+                btn.className = cls;
+                grid.appendChild(btn);
+            });
+
+            document.getElementById('exam-answered-count').textContent = answeredCount;
+        }
+
+        function jumpToQuestion(idx) {
+            playSound('click');
+            state.currentQuestionIndex = idx;
+            renderQuestion();
+        }
+
+        function renderQuestion() {
+            stopSpeaking();
+
+            const idx = state.currentQuestionIndex;
+            const total = state.preparedQuestions.length;
+            const qObj = state.preparedQuestions[idx];
+
+            // อัปเดตตัวนับและแถบความคืบหน้า
+            document.getElementById('question-counter').textContent = `ข้อที่ ${idx + 1} / ${total}`;
+            document.getElementById('question-number-badge').textContent = `ข้อที่ ${idx + 1}`;
+            document.getElementById('progress-bar').style.width = `${((idx + 1) / total) * 100}%`;
+
+            // อัปเดตแท็กหมวดหมู่
+            const tagBadge = document.getElementById('question-tag-badge');
+            tagBadge.textContent = qObj.tag;
+            tagBadge.className = `font-heading font-medium px-3 py-1 rounded-xl text-xs sm:text-sm ${TAG_STYLES[qObj.tag] || 'bg-amber-100 text-amber-800'}`;
+
+            // แสดงโจทย์
+            document.getElementById('question-text').textContent = qObj.q;
+
+            // อัปเดตตารางนำทางในโหมดสอบจริง
+            if (state.mode === 'exam') {
+                renderExamNavigator();
+            }
+
+            // สร้างปุ่มตัวเลือก 4 ปุ่ม
+            const container = document.getElementById('options-container');
+            container.innerHTML = '';
+
+            const chosenIdx = state.userAnswers[idx];
+            const isPracticeAnswered = state.mode === 'practice' && state.answeredFlags[idx];
+
+            qObj.options.forEach((opt, optIdx) => {
+                const btn = document.createElement('button');
+                btn.id = `option-btn-${optIdx}`;
+                btn.onclick = () => selectOption(optIdx);
+
+                let btnClass = 'w-full text-left p-4 sm:p-5 rounded-2xl border-2 transition-all flex items-center gap-3.5 sm:gap-4 group ';
+                let iconText = '';
+
+                if (isPracticeAnswered) {
+                    btn.disabled = true;
+                    if (opt.isCorrect) {
+                        btnClass += 'border-emerald-500 bg-emerald-50 shadow-sm';
+                        iconText = '✅';
+                    } else if (optIdx === chosenIdx && !opt.isCorrect) {
+                        btnClass += 'border-rose-400 bg-rose-50';
+                        iconText = '❌';
+                    } else {
+                        btnClass += 'border-slate-100 bg-slate-50 opacity-60';
+                    }
+                } else if (state.mode === 'exam' && optIdx === chosenIdx) {
+                    btnClass += 'border-sky-500 bg-sky-50 shadow-sm';
+                    iconText = '🔵';
+                } else {
+                    btnClass += 'border-slate-200 bg-slate-50/70 hover:bg-sky-50 hover:border-sky-300 active:scale-[0.99]';
+                }
+
+                btn.className = btnClass;
+                btn.innerHTML = `
+                    <span class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl ${OPTION_BADGE_COLORS[optIdx]} font-heading font-bold text-base sm:text-lg flex items-center justify-center shrink-0 shadow-sm">
+                        ${THAI_LABELS[optIdx]}
+                    </span>
+                    <span class="text-base sm:text-lg font-medium text-slate-800 leading-snug flex-1">
+                        ${opt.text}
+                    </span>
+                    <span id="option-icon-${optIdx}" class="text-xl shrink-0">${iconText}</span>
+                `;
+                container.appendChild(btn);
+            });
+
+            // จัดการกล่องคำอธิบายเฉลย
+            const expBox = document.getElementById('explanation-box');
+            if (isPracticeAnswered) {
+                const isCorrect = qObj.options[chosenIdx].isCorrect;
+                expBox.classList.remove('hidden', 'bg-emerald-50', 'border-emerald-300', 'bg-rose-50', 'border-rose-300');
+                expBox.classList.add(isCorrect ? 'bg-emerald-50' : 'bg-rose-50', isCorrect ? 'border-emerald-300' : 'border-rose-300');
+                document.getElementById('explanation-header').innerHTML = isCorrect
+                    ? '<span class="text-emerald-600">🎉 ถูกต้อง! เก่งมากเลย</span>'
+                    : '<span class="text-rose-600">💡 ยังไม่ถูกนะ มาดูเฉลยกัน</span>';
+                document.getElementById('explanation-text').textContent = qObj.explanation;
+            } else {
+                expBox.classList.add('hidden');
+            }
+
+            // จัดการปุ่มควบคุมด้านล่าง
+            updateQuizControlButtons();
+        }
+
+        function updateQuizControlButtons() {
+            const idx = state.currentQuestionIndex;
+            const total = state.preparedQuestions.length;
+            const isLast = idx === total - 1;
+
+            const btnPrev = document.getElementById('btn-prev-question');
+            const btnNext = document.getElementById('btn-next-question');
+            const btnNextText = document.getElementById('btn-next-text');
+            const btnSubmit = document.getElementById('btn-submit-exam');
+
+            if (state.mode === 'practice') {
+                btnPrev.classList.add('hidden');
+                btnSubmit.classList.add('hidden');
+                if (state.answeredFlags[idx]) {
+                    btnNext.classList.remove('hidden');
+                    btnNextText.textContent = isLast ? 'ดูผลคะแนน' : 'ข้อถัดไป';
+                } else {
+                    btnNext.classList.add('hidden');
+                }
+            } else {
+                // โหมดจำลองสอบจริง
+                if (idx > 0) btnPrev.classList.remove('hidden');
+                else btnPrev.classList.add('hidden');
+
+                if (!isLast) {
+                    btnNext.classList.remove('hidden');
+                    btnNextText.textContent = 'ข้อถัดไป';
+                    btnSubmit.classList.add('hidden');
+                } else {
+                    btnNext.classList.add('hidden');
+                    btnSubmit.classList.remove('hidden');
+                }
+            }
+        }
+
+        function selectOption(optIdx) {
+            const idx = state.currentQuestionIndex;
+            const qObj = state.preparedQuestions[idx];
+
+            if (state.mode === 'practice') {
+                if (state.answeredFlags[idx]) return;
+                state.answeredFlags[idx] = true;
+                state.userAnswers[idx] = optIdx;
+
+                if (qObj.options[optIdx].isCorrect) {
+                    state.score++;
+                    document.getElementById('current-score').textContent = state.score;
+                    playSound('correct');
+                } else {
+                    playSound('wrong');
+                }
+                renderQuestion();
+            } else {
+                playSound('click');
+                state.userAnswers[idx] = optIdx;
+                renderQuestion();
+            }
+        }
+
+        function prevQuestion() {
+            if (state.currentQuestionIndex > 0) {
+                playSound('click');
+                state.currentQuestionIndex--;
+                renderQuestion();
+            }
+        }
+
+        function nextQuestion() {
+            playSound('click');
+            if (state.currentQuestionIndex < state.preparedQuestions.length - 1) {
+                state.currentQuestionIndex++;
+                renderQuestion();
+            } else {
+                finishQuiz();
+            }
+        }
+
+        function openSubmitExamModal() {
+            playSound('click');
+            const unanswered = state.userAnswers.filter(a => a === undefined).length;
+            const msgEl = document.getElementById('submit-exam-msg');
+            if (unanswered > 0) {
+                msgEl.innerHTML = `ยังมีข้อที่ไม่ได้ตอบอีก <strong class="text-rose-600">${unanswered} ข้อ</strong> หนูต้องการส่งคำตอบเลย หรือกลับไปทำเพิ่มก่อน?`;
+            } else {
+                msgEl.textContent = 'หนูตอบครบทุกข้อแล้ว! ต้องการส่งคำตอบเพื่อตรวจคะแนนเลยหรือไม่?';
+            }
+            document.getElementById('modal-submit-exam').classList.remove('hidden');
+        }
+
+        function closeSubmitExamModal() {
+            playSound('click');
+            document.getElementById('modal-submit-exam').classList.add('hidden');
+        }
+
+        function confirmSubmitExam() {
+            document.getElementById('modal-submit-exam').classList.add('hidden');
+            finishQuiz();
+        }
+
+        function exitQuiz() {
+            showDashboard();
+        }
+
+        // =========================================================
+        // 8. หน้าสรุปผลคะแนน (Result View) + กราฟแยกหมวด + ฝึกข้อที่ผิด
+        // =========================================================
+        function finishQuiz() {
+            let totalScore = 0;
+            const categoryStats = {};
+            const wrongQuestions = [];
+
+            state.preparedQuestions.forEach((qObj, idx) => {
+                const tag = qObj.tag;
+                if (!categoryStats[tag]) {
+                    categoryStats[tag] = { correct: 0, total: 0 };
+                }
+                categoryStats[tag].total++;
+
+                const chosenIdx = state.userAnswers[idx];
+                const isCorrect = chosenIdx !== undefined && qObj.options[chosenIdx].isCorrect;
+                if (isCorrect) {
+                    totalScore++;
+                    categoryStats[tag].correct++;
+                } else {
+                    wrongQuestions.push(qObj);
+                }
+            });
+
+            state.score = totalScore;
+            state.lastWrongQuestions = wrongQuestions;
+
+            const setObj = QUIZ_SETS[state.currentSetIndex];
+            const totalQ = state.preparedQuestions.length;
+
+            // บันทึกสถิติเฉพาะตอนทำชุดเต็ม 20 ข้อ
+            if (!state.isRetryWrongMode) {
+                saveSetScore(setObj.id, totalScore);
+            }
+
+            const percent = Math.round((totalScore / totalQ) * 100);
+            const starsCount = getStarsCount(totalScore, totalQ);
+
+            document.getElementById('result-set-name').textContent = state.isRetryWrongMode
+                ? `🎯 ฝึกทำข้อที่ตอบผิด (${setObj.title})`
+                : setObj.title;
+            document.getElementById('result-score').textContent = totalScore;
+            document.getElementById('result-total').textContent = totalQ;
+            document.getElementById('result-percent').textContent = `${percent}%`;
+            document.getElementById('result-stars').textContent = '⭐'.repeat(starsCount) + '☆'.repeat(3 - starsCount);
+
+            // ข้อความให้กำลังใจ
+            let msg = '';
+            if (percent >= 80) {
+                msg = 'สุดยอดไปเลย! หนูเก่งมาก พร้อมสอบวิชาประวัติศาสตร์ ป.2 แล้ว 🎉';
+                playSound('celebrate');
+                launchConfetti();
+            } else if (percent >= 50) {
+                msg = 'ทำได้ดีมากเลย! ลองกดฝึกทำเฉพาะข้อที่ผิดอีกนิด รับรองได้เต็มแน่นอน ✌️';
+                playSound('correct');
+            } else {
+                msg = 'ไม่เป็นไรนะคนเก่ง! ลองเปิดอ่าน "สรุปเนื้อหาก่อนสอบ" แล้วมาฝึกทำใหม่นะ สู้ ๆ 💪';
+            }
+            document.getElementById('result-message').textContent = msg;
+
+            // ปุ่มฝึกทำเฉพาะข้อที่ตอบผิด
+            const btnRetryWrong = document.getElementById('btn-retry-wrong');
+            if (wrongQuestions.length > 0) {
+                btnRetryWrong.classList.remove('hidden');
+                document.getElementById('wrong-count-label').textContent = wrongQuestions.length;
+            } else {
+                btnRetryWrong.classList.add('hidden');
+            }
+
+            // ปุ่มทำชุดถัดไป
+            const btnNextSet = document.getElementById('btn-next-set');
+            if (state.currentSetIndex < QUIZ_SETS.length - 1) {
+                btnNextSet.classList.remove('hidden');
+            } else {
+                btnNextSet.classList.add('hidden');
+            }
+
+            // สร้างกราฟแท่งแยกตามหมวดหมู่
+            const breakdownEl = document.getElementById('category-breakdown');
+            breakdownEl.innerHTML = '';
+            const barColors = {
+                'บุคคลสำคัญ': 'from-sky-400 to-blue-500',
+                'สมเด็จพระเจ้าพี่นางเธอฯ': 'from-purple-400 to-indigo-500',
+                'ท้าวสุรนารี': 'from-rose-400 to-orange-500',
+                'สืบ นาคะเสถียร': 'from-emerald-400 to-teal-500'
+            };
+
+            Object.keys(categoryStats).forEach(tag => {
+                const st = categoryStats[tag];
+                const p = Math.round((st.correct / st.total) * 100);
+                const row = document.createElement('div');
+                row.innerHTML = `
+                    <div class="flex items-center justify-between text-sm font-heading mb-1">
+                        <span class="font-semibold text-slate-700">${tag}</span>
+                        <span class="font-bold ${p >= 80 ? 'text-emerald-600' : p >= 50 ? 'text-amber-600' : 'text-rose-600'}">
+                            ${st.correct} / ${st.total} ข้อ (${p}%)
+                        </span>
+                    </div>
+                    <div class="w-full bg-slate-100 rounded-full h-3 overflow-hidden">
+                        <div class="bg-gradient-to-r ${barColors[tag] || 'from-sky-400 to-blue-500'} h-3 rounded-full transition-all duration-700" style="width: ${p}%;"></div>
+                    </div>
+                `;
+                breakdownEl.appendChild(row);
+            });
+
+            // สร้างรายการตรวจคำตอบและเฉลยละเอียดครบทุกข้อ
+            const reviewList = document.getElementById('result-review-list');
+            reviewList.innerHTML = '';
+
+            state.preparedQuestions.forEach((qObj, idx) => {
+                const chosenIdx = state.userAnswers[idx];
+                const correctIdx = qObj.options.findIndex(o => o.isCorrect);
+                const isCorrect = chosenIdx === correctIdx;
+
+                const card = document.createElement('div');
+                card.className = `p-4 sm:p-5 rounded-2xl border-2 ${isCorrect ? 'border-emerald-200 bg-emerald-50/40' : 'border-rose-200 bg-rose-50/40'}`;
+
+                card.innerHTML = `
+                    <div class="flex items-start justify-between gap-2 mb-2">
+                        <div>
+                            <span class="inline-block text-xs font-heading px-2 py-0.5 rounded-lg mb-1 ${TAG_STYLES[qObj.tag] || 'bg-slate-100'}">${qObj.tag}</span>
+                            <h4 class="font-heading font-bold text-slate-800 text-base sm:text-lg">
+                                ข้อที่ ${idx + 1}. ${qObj.q}
+                            </h4>
+                        </div>
+                        <span class="shrink-0 text-sm font-heading font-bold px-2.5 py-1 rounded-xl ${isCorrect ? 'bg-emerald-100 text-emerald-700' : 'bg-rose-100 text-rose-700'}">
+                            ${isCorrect ? '✅ ถูก' : '❌ ผิด'}
+                        </span>
+                    </div>
+                    <div class="text-sm sm:text-base space-y-1.5 mt-2">
+                        <p class="${isCorrect ? 'text-emerald-700 font-semibold' : 'text-rose-600 font-semibold'}">
+                            คำตอบของหนู: ${chosenIdx !== undefined ? THAI_LABELS[chosenIdx] + ' ' + qObj.options[chosenIdx].text : 'ไม่ได้ตอบ'}
+                        </p>
+                        ${!isCorrect ? `
+                            <p class="text-emerald-700 font-semibold">
+                                คำตอบที่ถูกต้อง: ${THAI_LABELS[correctIdx]} ${qObj.options[correctIdx].text}
+                            </p>
+                        ` : ''}
+                        <div class="bg-white/85 p-3 rounded-xl border border-slate-200/80 text-slate-600 text-sm mt-2">
+                            <strong class="text-sky-700">💡 คำอธิบาย:</strong> ${qObj.explanation}
+                        </div>
+                    </div>
+                `;
+                reviewList.appendChild(card);
+            });
+
+            switchView('view-result');
+        }
+
+        function retryWrongQuestions() {
+            if (state.lastWrongQuestions && state.lastWrongQuestions.length > 0) {
+                startQuiz(state.currentSetIndex, state.lastWrongQuestions);
+            }
+        }
+
+        function retryCurrentSet() {
+            startQuiz(state.currentSetIndex);
+        }
+
+        function startNextSet() {
+            if (state.currentSetIndex < QUIZ_SETS.length - 1) {
+                startQuiz(state.currentSetIndex + 1);
+            }
+        }
+
+        // =========================================================
+        // 9. จัดการ Modal (Study Sheet แบบแท็บ & รีเซ็ตสถิติ)
+        // =========================================================
+        function switchStudyTab(tabId) {
+            playSound('click');
+            document.querySelectorAll('.study-tab-content').forEach(el => el.classList.add('hidden'));
+            document.getElementById(tabId).classList.remove('hidden');
+
+            document.querySelectorAll('.study-tab-btn').forEach(btn => {
+                btn.className = 'study-tab-btn px-3.5 py-2 rounded-xl text-sm font-heading font-semibold transition bg-white text-slate-600 border border-amber-200 hover:bg-amber-100';
+            });
+            const activeBtn = document.getElementById('btn-' + tabId);
+            if (activeBtn) {
+                activeBtn.className = 'study-tab-btn px-3.5 py-2 rounded-xl text-sm font-heading font-semibold transition bg-amber-500 text-white shadow-sm';
+            }
+        }
+
+        function openSummaryModal() {
+            playSound('click');
+            document.getElementById('modal-summary').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+            switchStudyTab('tab-princess');
+        }
+
+        function closeSummaryModal() {
+            playSound('click');
+            document.getElementById('modal-summary').classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+
+        function openResetModal() {
+            playSound('click');
+            document.getElementById('modal-reset').classList.remove('hidden');
+        }
+
+        function closeResetModal() {
+            playSound('click');
+            document.getElementById('modal-reset').classList.add('hidden');
+        }
+
+        function confirmResetStats() {
+            playSound('click');
+            localStorage.removeItem(STORAGE_KEY);
+            closeResetModal();
+            renderDashboard();
+        }
+
+        // =========================================================
+        // 10. แอนิเมชันพลุฉลอง (Confetti)
+        // =========================================================
+        function launchConfetti() {
+            const canvas = document.getElementById('confetti-canvas');
+            const ctx = canvas.getContext('2d');
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+
+            const colors = ['#f43f5e', '#f59e0b', '#10b981', '#0ea5e9', '#8b5cf6', '#ec4899'];
+            const pieces = [];
+            for (let i = 0; i < 95; i++) {
+                pieces.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height - canvas.height,
+                    w: Math.random() * 10 + 6,
+                    h: Math.random() * 6 + 4,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    speedY: Math.random() * 3 + 2.5,
+                    speedX: Math.random() * 2 - 1,
+                    rotation: Math.random() * 360,
+                    rotSpeed: Math.random() * 6 - 3
+                });
+            }
+
+            let frame = 0;
+            function animate() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                pieces.forEach(p => {
+                    p.y += p.speedY;
+                    p.x += p.speedX;
+                    p.rotation += p.rotSpeed;
+
+                    ctx.save();
+                    ctx.translate(p.x, p.y);
+                    ctx.rotate((p.rotation * Math.PI) / 180);
+                    ctx.fillStyle = p.color;
+                    ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+                    ctx.restore();
+                });
+
+                frame++;
+                if (frame < 160) {
+                    requestAnimationFrame(animate);
+                } else {
+                    ctx.clearRect(0, 0, canvas.width, canvas.height);
+                }
+            }
+            animate();
+        }
+
+        // =========================================================
+        // 11. เริ่มต้นการทำงานเมื่อโหลดหน้าเว็บ
+        // =========================================================
+        window.onload = function () {
+            updateModeButtons();
+            renderDashboard();
+        };
+    </script>
+</body>
+</html>
